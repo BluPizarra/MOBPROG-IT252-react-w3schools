@@ -14,7 +14,7 @@ const themeReducer = (state, action) => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
+  const [state, dispatch] = useReducer(themeReducer, { darkMode: true });
 
   useEffect(() => {
     document.documentElement.setAttribute(

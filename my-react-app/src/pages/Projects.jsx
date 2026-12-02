@@ -23,13 +23,13 @@ const Projects = ({
         }}
       >
         <div>
-          <h1 style={{ margin: 0, color: 'var(--apc-blue, #344cb7)' }}>
+          <h1 style={{ margin: 0, color: 'var(--apc-blue, #7b9be0)' }}>
             GitHub Repository Showcase
           </h1>
           <p
             style={{
               margin: '0.25rem 0 0',
-              color: 'var(--text-muted, #4a5b87)',
+              color: 'var(--text-muted, #8fa6d9)',
             }}
           >
             Coursework, frontend systems, algorithms, CLI tools, and hardware
@@ -51,10 +51,11 @@ const Projects = ({
             style={{
               padding: '0.45rem 0.9rem',
               borderRadius: '7px',
-              border: '1px solid #344cb7',
+              border:
+                filter === 'ALL' ? '1px solid #b58916' : '1px solid #344cb7',
               backgroundColor:
-                filter === 'ALL' ? '#000957' : 'var(--surface, #ffffff)',
-              color: filter === 'ALL' ? '#ffeb00' : 'var(--text, #000957)',
+                filter === 'ALL' ? '#1b2f8a' : 'var(--surface, #000957)',
+              color: filter === 'ALL' ? '#d4aa38' : 'var(--text, #dde5f7)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -67,11 +68,14 @@ const Projects = ({
             style={{
               padding: '0.45rem 0.9rem',
               borderRadius: '7px',
-              border: '1px solid #344cb7',
+              border:
+                filter === 'COMPLETED'
+                  ? '1px solid #b58916'
+                  : '1px solid #344cb7',
               backgroundColor:
-                filter === 'COMPLETED' ? '#000957' : 'var(--surface, #ffffff)',
+                filter === 'COMPLETED' ? '#1b2f8a' : 'var(--surface, #000957)',
               color:
-                filter === 'COMPLETED' ? '#ffeb00' : 'var(--text, #000957)',
+                filter === 'COMPLETED' ? '#d4aa38' : 'var(--text, #dde5f7)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -81,7 +85,7 @@ const Projects = ({
           {isPending && (
             <span
               style={{
-                color: 'var(--apc-soft, #577bc1)',
+                color: 'var(--apc-gold-text, #d4aa38)',
                 fontWeight: 700,
                 fontSize: '0.9rem',
               }}
