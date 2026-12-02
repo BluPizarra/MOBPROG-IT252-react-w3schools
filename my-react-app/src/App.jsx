@@ -20,6 +20,8 @@ import './styles/variables.scss';
 
 const ContactForm = lazy(() => import('./components/ContactForm'));
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const GITHUB_PROJECTS = [
   {
     id: 1,
@@ -236,7 +238,7 @@ const PortfolioContent = () => {
         </div>
 
         <div className="footer-bottom">
-          &copy; {new Date().getFullYear()} Bludylan Cyrus Pizarra &bull; Built
+          &copy; {CURRENT_YEAR} Bludylan Cyrus Pizarra &bull; Built
           with React, Vite &amp; Sass
         </div>
       </footer>
