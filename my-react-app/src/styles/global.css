@@ -6,8 +6,8 @@
 }
 
 body {
-  background-color: var(--bg, #00112e);
-  color: var(--text, #fffdf0);
+  background-color: var(--bg, #f8faff);
+  color: var(--text, #001840);
   line-height: 1.6;
   transition: background-color 0.25s ease, color 0.25s ease;
 }

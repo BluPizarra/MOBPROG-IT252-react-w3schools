@@ -8,9 +8,9 @@ const CustomInput = forwardRef((props, ref) => (
       width: '100%',
       padding: '0.72rem 0.9rem',
       borderRadius: '8px',
-      border: '1px solid var(--border, #102a71)',
-      backgroundColor: 'var(--bg, #00112e)',
-      color: 'var(--text, #fffdf0)',
+      border: '1px solid var(--border, #d5def0)',
+      backgroundColor: 'var(--bg, #f8faff)',
+      color: 'var(--text, #001840)',
       fontSize: '0.94rem',
       outline: 'none',
     }}
@@ -105,9 +105,9 @@ const ContactForm = () => {
     width: '100%',
     padding: '0.72rem 0.9rem',
     borderRadius: '8px',
-    border: '1px solid var(--border, #102a71)',
-    backgroundColor: 'var(--bg, #00112e)',
-    color: 'var(--text, #fffdf0)',
+    border: '1px solid var(--border, #d5def0)',
+    backgroundColor: 'var(--bg, #f8faff)',
+    color: 'var(--text, #001840)',
     fontSize: '0.94rem',
   };
 
@@ -292,9 +292,9 @@ const ContactForm = () => {
               width: '100%',
               padding: '0.75rem 0.9rem',
               borderRadius: '8px',
-              border: '1px solid var(--border, #102a71)',
-              backgroundColor: 'var(--bg, #00112e)',
-              color: 'var(--text, #fffdf0)',
+              border: '1px solid var(--border, #d5def0)',
+              backgroundColor: 'var(--bg, #f8faff)',
+              color: 'var(--text, #001840)',
               fontSize: '0.94rem',
               resize: 'vertical',
             }}

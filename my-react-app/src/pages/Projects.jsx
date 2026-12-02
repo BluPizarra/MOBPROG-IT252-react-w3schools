@@ -52,10 +52,12 @@ const Projects = ({
               padding: '0.45rem 0.9rem',
               borderRadius: '7px',
               border:
-                filter === 'ALL' ? '1px solid #f5c400' : '1px solid #102a71',
+                filter === 'ALL'
+                  ? '1px solid #f5c400'
+                  : '1px solid var(--border, #d5def0)',
               backgroundColor:
-                filter === 'ALL' ? '#102a71' : 'var(--surface, #001840)',
-              color: filter === 'ALL' ? '#ffdc5f' : 'var(--text, #fffdf0)',
+                filter === 'ALL' ? '#102a71' : 'var(--surface, #ffffff)',
+              color: filter === 'ALL' ? '#ffdc5f' : 'var(--text, #001840)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -71,11 +73,11 @@ const Projects = ({
               border:
                 filter === 'COMPLETED'
                   ? '1px solid #f5c400'
-                  : '1px solid #102a71',
+                  : '1px solid var(--border, #d5def0)',
               backgroundColor:
-                filter === 'COMPLETED' ? '#102a71' : 'var(--surface, #001840)',
+                filter === 'COMPLETED' ? '#102a71' : 'var(--surface, #ffffff)',
               color:
-                filter === 'COMPLETED' ? '#ffdc5f' : 'var(--text, #fffdf0)',
+                filter === 'COMPLETED' ? '#ffdc5f' : 'var(--text, #001840)',
               fontWeight: 700,
               cursor: 'pointer',
             }}

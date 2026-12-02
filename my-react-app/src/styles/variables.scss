@@ -6,6 +6,7 @@ $ivory-cream: #fffdf0;
 $mobile-breakpoint: 768px;
 
 :root {
+  color-scheme: light;
   --apc-midnight: #{$navy-midnight};
   --apc-royal: #{$navy-royal};
   --apc-gold: #{$gold-rich};
@@ -24,19 +25,20 @@ $mobile-breakpoint: 768px;
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --apc-midnight: #{$navy-midnight};
   --apc-royal: #{$navy-royal};
   --apc-gold: #{$gold-rich};
   --apc-gold-soft: #{$gold-soft};
   --apc-ivory: #{$ivory-cream};
   --apc-heading: #{$gold-soft};
-  --apc-gold-tint: #092154;
-  --bg: #00112e;
+  --apc-gold-tint: #081e4f;
+  --bg: #050d21;
   --surface: #{$navy-midnight};
-  --surface-alt: #{$navy-royal};
+  --surface-alt: #0d245e;
   --text: #{$ivory-cream};
-  --text-muted: #c8d2eb;
-  --border: #{$navy-royal};
+  --text-muted: #c2cfe8;
+  --border: #254394;
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.55);
 }
