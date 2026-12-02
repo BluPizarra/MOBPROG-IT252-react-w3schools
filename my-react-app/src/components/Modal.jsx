@@ -23,7 +23,7 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
   const backdropStyle = {
     position: 'fixed',
     inset: 0,
-    backgroundColor: 'rgba(24, 26, 29, 0.72)',
+    backgroundColor: 'rgba(0, 9, 87, 0.72)',
     backdropFilter: 'blur(4px)',
     display: 'flex',
     justifyContent: 'center',
@@ -34,29 +34,29 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
 
   const dialogStyle = {
     backgroundColor: 'var(--surface, #ffffff)',
-    color: 'var(--text, #2b2f33)',
+    color: 'var(--text, #000957)',
     width: '100%',
     maxWidth: '500px',
     borderRadius: '10px',
-    border: '1px solid var(--border, #dce1e7)',
-    boxShadow: '0 20px 45px rgba(24, 26, 29, 0.35)',
+    border: '1px solid var(--border, #cfd9ee)',
+    boxShadow: '0 20px 45px rgba(0, 9, 87, 0.35)',
     overflow: 'hidden',
   };
 
   const headerStyle = {
-    backgroundColor: '#363a3e',
+    backgroundColor: '#000957',
     color: '#ffffff',
     padding: '1rem 1.35rem',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: '1rem',
-    borderBottom: '3px solid #e0a538',
+    borderBottom: '3px solid #ffeb00',
   };
 
   const closeButtonStyle = {
-    backgroundColor: '#e0a538',
-    color: '#232629',
+    backgroundColor: '#ffeb00',
+    color: '#000957',
     border: 'none',
     borderRadius: '6px',
     padding: '0.4rem 0.85rem',
@@ -76,7 +76,7 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
     >
       <div style={dialogStyle} role="dialog" aria-modal="true">
         <div style={headerStyle}>
-          <h2 style={{ margin: 0, fontSize: '1.12rem', color: '#ecc067' }}>
+          <h2 style={{ margin: 0, fontSize: '1.12rem', color: '#ffeb00' }}>
             {resolvedTitle}
           </h2>
           <button type="button" style={closeButtonStyle} onClick={onClose}>
@@ -94,8 +94,8 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     borderRadius: '999px',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    backgroundColor: 'var(--surface-alt, #e8ecf1)',
-                    color: 'var(--text, #2b2f33)',
+                    backgroundColor: 'var(--surface-alt, #e8eef9)',
+                    color: 'var(--text, #000957)',
                   }}
                 >
                   {project.course}
@@ -106,8 +106,8 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     borderRadius: '999px',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    backgroundColor: project.isCompleted ? '#1d2b6f' : '#e0a538',
-                    color: project.isCompleted ? '#ffffff' : '#232629',
+                    backgroundColor: project.isCompleted ? '#344cb7' : '#ffeb00',
+                    color: project.isCompleted ? '#ffffff' : '#000957',
                   }}
                 >
                   {project.isCompleted ? 'Completed' : 'Active Lab'}
@@ -125,9 +125,9 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                       borderRadius: '999px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
-                      backgroundColor: 'var(--surface-alt, #e8ecf1)',
-                      color: 'var(--text, #2b2f33)',
-                      border: '1px solid var(--border, #dce1e7)',
+                      backgroundColor: 'var(--surface-alt, #e8eef9)',
+                      color: 'var(--text, #000957)',
+                      border: '1px solid var(--border, #cfd9ee)',
                     }}
                   >
                     {tech}
@@ -149,7 +149,7 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     target="_blank"
                     rel="noreferrer"
                     style={{
-                      backgroundColor: '#1d2b6f',
+                      backgroundColor: '#344cb7',
                       color: '#ffffff',
                       padding: '0.55rem 1rem',
                       borderRadius: '7px',
@@ -166,8 +166,8 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     target="_blank"
                     rel="noreferrer"
                     style={{
-                      backgroundColor: '#e0a538',
-                      color: '#232629',
+                      backgroundColor: '#ffeb00',
+                      color: '#000957',
                       padding: '0.55rem 1rem',
                       borderRadius: '7px',
                       fontWeight: 700,

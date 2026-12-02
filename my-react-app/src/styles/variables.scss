@@ -1,64 +1,59 @@
-$apc-charcoal: #363a3e;
-$apc-charcoal-dark: #282b2f;
-$apc-navy: #1d2b6f;
-$apc-navy-dark: #152054;
-$apc-gold: #e0a538;
-$apc-gold-light: #ecc067;
-$apc-gold-tint: #fdf7ea;
+$navy-deep: #000957;
+$blue-royal: #344cb7;
+$blue-soft: #577bc1;
+$yellow-accent: #ffeb00;
 $mobile-breakpoint: 768px;
 
 :root {
-  --apc-charcoal: #{$apc-charcoal};
-  --apc-blue: #{$apc-navy};
-  --apc-blue-mid: #{$apc-navy};
-  --apc-gold: #{$apc-gold};
-  --apc-gold-soft: #{$apc-gold-light};
-  --apc-gold-tint: #{$apc-gold-tint};
-  --bg: #f0f2f5;
+  --apc-deep: #{$navy-deep};
+  --apc-blue: #{$blue-royal};
+  --apc-soft: #{$blue-soft};
+  --apc-yellow: #{$yellow-accent};
+  --apc-gold-tint: #fffde8;
+  --bg: #f4f6fc;
   --surface: #ffffff;
-  --surface-alt: #e8ecf1;
-  --text: #2b2f33;
-  --text-muted: #5c636a;
-  --border: #dce1e7;
-  --shadow-sm: 0 2px 10px rgba(40, 43, 47, 0.06);
-  --shadow-md: 0 10px 24px rgba(40, 43, 47, 0.1);
+  --surface-alt: #e8eef9;
+  --text: #000957;
+  --text-muted: #4a5b87;
+  --border: #cfd9ee;
+  --shadow-sm: 0 3px 12px rgba(0, 9, 87, 0.07);
+  --shadow-md: 0 10px 26px rgba(0, 9, 87, 0.12);
 }
 
 [data-theme='dark'] {
-  --apc-charcoal: #22262b;
-  --apc-blue: #6e94e8;
-  --apc-blue-mid: #3a57b5;
-  --apc-gold: #e5ad42;
-  --apc-gold-soft: #f0c56c;
-  --apc-gold-tint: rgba(224, 165, 56, 0.12);
-  --bg: #1b1e22;
-  --surface: #25292e;
-  --surface-alt: #2f343b;
-  --text: #eef1f5;
-  --text-muted: #adb5bd;
-  --border: #3a4048;
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --apc-deep: #{$navy-deep};
+  --apc-blue: #8aa7e0;
+  --apc-soft: #{$blue-soft};
+  --apc-yellow: #{$yellow-accent};
+  --apc-gold-tint: rgba(52, 76, 183, 0.28);
+  --bg: #000638;
+  --surface: #000957;
+  --surface-alt: #12206e;
+  --text: #f4f6fc;
+  --text-muted: #b5c6ea;
+  --border: #344cb7;
+  --shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 .apc-banner {
-  background: linear-gradient(135deg, $apc-charcoal-dark 0%, $apc-charcoal 65%, $apc-navy 100%);
-  color: #f4f6f8;
+  background: linear-gradient(135deg, $navy-deep 0%, $blue-royal 72%, $blue-soft 100%);
+  color: #ffffff;
   padding: 1.15rem 1.5rem;
-  border-left: 4px solid $apc-gold;
+  border-left: 4px solid $yellow-accent;
   border-radius: 10px;
   box-shadow: var(--shadow-sm);
   margin-top: 1.25rem;
   text-align: left;
 
   p {
-    color: #f4f6f8;
+    color: #ffffff;
     margin: 0;
   }
 
   .apc-badge-meta {
     font-size: 0.88rem;
-    color: #cfd5dc;
+    color: #dce5f7;
     margin-top: 0.25rem;
   }
 

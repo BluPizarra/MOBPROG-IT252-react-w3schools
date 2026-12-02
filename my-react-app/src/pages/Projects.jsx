@@ -23,13 +23,13 @@ const Projects = ({
         }}
       >
         <div>
-          <h1 style={{ margin: 0, color: 'var(--apc-blue, #1d2b6f)' }}>
+          <h1 style={{ margin: 0, color: 'var(--apc-blue, #344cb7)' }}>
             GitHub Repository Showcase
           </h1>
           <p
             style={{
               margin: '0.25rem 0 0',
-              color: 'var(--text-muted, #5c636a)',
+              color: 'var(--text-muted, #4a5b87)',
             }}
           >
             Coursework, frontend systems, algorithms, CLI tools, and hardware
@@ -51,10 +51,10 @@ const Projects = ({
             style={{
               padding: '0.45rem 0.9rem',
               borderRadius: '7px',
-              border: '1px solid #363a3e',
+              border: '1px solid #344cb7',
               backgroundColor:
-                filter === 'ALL' ? '#363a3e' : 'var(--surface, #ffffff)',
-              color: filter === 'ALL' ? '#ecc067' : 'var(--text, #2b2f33)',
+                filter === 'ALL' ? '#000957' : 'var(--surface, #ffffff)',
+              color: filter === 'ALL' ? '#ffeb00' : 'var(--text, #000957)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -67,11 +67,11 @@ const Projects = ({
             style={{
               padding: '0.45rem 0.9rem',
               borderRadius: '7px',
-              border: '1px solid #363a3e',
+              border: '1px solid #344cb7',
               backgroundColor:
-                filter === 'COMPLETED' ? '#363a3e' : 'var(--surface, #ffffff)',
+                filter === 'COMPLETED' ? '#000957' : 'var(--surface, #ffffff)',
               color:
-                filter === 'COMPLETED' ? '#ecc067' : 'var(--text, #2b2f33)',
+                filter === 'COMPLETED' ? '#ffeb00' : 'var(--text, #000957)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -81,7 +81,7 @@ const Projects = ({
           {isPending && (
             <span
               style={{
-                color: 'var(--apc-gold, #e0a538)',
+                color: 'var(--apc-soft, #577bc1)',
                 fontWeight: 700,
                 fontSize: '0.9rem',
               }}

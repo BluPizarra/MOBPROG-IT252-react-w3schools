@@ -6,14 +6,14 @@
 }
 
 body {
-  background-color: var(--bg, #f0f2f5);
-  color: var(--text, #2b2f33);
+  background-color: var(--bg, #f4f6fc);
+  color: var(--text, #000957);
   line-height: 1.6;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
-  color: var(--apc-blue, #1d2b6f);
+  color: var(--apc-blue, #344cb7);
   text-decoration: none;
 }
 
@@ -22,7 +22,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--apc-gold, #e0a538);
+  outline: 2px solid var(--apc-yellow, #ffeb00);
   outline-offset: 2px;
 }
 
@@ -59,9 +59,9 @@ a:hover {
 
 .site-footer {
   margin-top: 2.5rem;
-  background-color: #1d2b6f;
-  color: #e9eef7;
-  border-top: 3px solid #e0a538;
+  background-color: #000957;
+  color: #f4f6fc;
+  border-top: 3px solid #ffeb00;
 }
 
 .footer-inner {
@@ -84,12 +84,12 @@ a:hover {
 .footer-title {
   font-size: 1rem;
   font-weight: 700;
-  color: #ecc067;
+  color: #ffeb00;
 }
 
 .footer-sub {
   font-size: 0.86rem;
-  color: #cdd6eb;
+  color: #cfd9ee;
 }
 
 .footer-links {
@@ -106,15 +106,15 @@ a:hover {
 }
 
 .footer-links a:hover {
-  color: #ecc067;
+  color: #ffeb00;
   text-decoration: none;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: #152054;
+  border-top: 1px solid rgba(87, 123, 193, 0.35);
+  background-color: #000638;
   text-align: center;
   padding: 0.8rem 1.25rem;
   font-size: 0.82rem;
-  color: #cdd6eb;
+  color: #b5c6ea;
 }

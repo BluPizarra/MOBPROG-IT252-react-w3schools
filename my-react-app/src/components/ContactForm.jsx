@@ -8,9 +8,9 @@ const CustomInput = forwardRef((props, ref) => (
       width: '100%',
       padding: '0.68rem 0.85rem',
       borderRadius: '7px',
-      border: '1px solid var(--border, #dce1e7)',
-      backgroundColor: 'var(--bg, #f0f2f5)',
-      color: 'var(--text, #2b2f33)',
+      border: '1px solid var(--border, #cfd9ee)',
+      backgroundColor: 'var(--bg, #f4f6fc)',
+      color: 'var(--text, #000957)',
       fontSize: '0.95rem',
     }}
   />
@@ -47,9 +47,9 @@ const ContactForm = () => {
 
   const cardStyle = {
     backgroundColor: 'var(--surface, #ffffff)',
-    color: 'var(--text, #2b2f33)',
-    border: '1px solid var(--border, #dce1e7)',
-    borderTop: '4px solid #e0a538',
+    color: 'var(--text, #000957)',
+    border: '1px solid var(--border, #cfd9ee)',
+    borderTop: '4px solid #344cb7',
     borderRadius: '10px',
     padding: '1.75rem',
     maxWidth: '600px',
@@ -62,7 +62,7 @@ const ContactForm = () => {
     fontWeight: 600,
     fontSize: '0.9rem',
     marginBottom: '0.4rem',
-    color: 'var(--text, #2b2f33)',
+    color: 'var(--text, #000957)',
   };
 
   const fieldGroupStyle = {
@@ -70,9 +70,9 @@ const ContactForm = () => {
   };
 
   const primaryButtonStyle = {
-    backgroundColor: '#1d2b6f',
+    backgroundColor: '#344cb7',
     color: '#ffffff',
-    border: '1px solid #152054',
+    border: '1px solid #000957',
     borderRadius: '7px',
     padding: '0.65rem 1.25rem',
     fontWeight: 700,
@@ -81,8 +81,8 @@ const ContactForm = () => {
   };
 
   const secondaryButtonStyle = {
-    backgroundColor: '#e0a538',
-    color: '#232629',
+    backgroundColor: '#ffeb00',
+    color: '#000957',
     border: 'none',
     borderRadius: '7px',
     padding: '0.5rem 0.95rem',
@@ -104,14 +104,14 @@ const ContactForm = () => {
         }}
       >
         <div>
-          <h3 style={{ margin: 0, color: 'var(--apc-blue, #1d2b6f)' }}>
+          <h3 style={{ margin: 0, color: 'var(--apc-blue, #344cb7)' }}>
             Connect with Me (Makati / Hybrid)
           </h3>
           <p
             style={{
               margin: '0.25rem 0 0',
               fontSize: '0.88rem',
-              color: 'var(--text-muted, #5c636a)',
+              color: 'var(--text-muted, #4a5b87)',
             }}
           >
             Open to OJT, internships, and collaborative builds.
@@ -156,9 +156,9 @@ const ContactForm = () => {
             width: '100%',
             padding: '0.65rem 0.85rem',
             borderRadius: '7px',
-            border: '1px solid var(--border, #dce1e7)',
-            backgroundColor: 'var(--bg, #f0f2f5)',
-            color: 'var(--text, #2b2f33)',
+            border: '1px solid var(--border, #cfd9ee)',
+            backgroundColor: 'var(--bg, #f4f6fc)',
+            color: 'var(--text, #000957)',
             fontSize: '0.95rem',
           }}
         >
@@ -223,9 +223,9 @@ const ContactForm = () => {
             width: '100%',
             padding: '0.68rem 0.85rem',
             borderRadius: '7px',
-            border: '1px solid var(--border, #dce1e7)',
-            backgroundColor: 'var(--bg, #f0f2f5)',
-            color: 'var(--text, #2b2f33)',
+            border: '1px solid var(--border, #cfd9ee)',
+            backgroundColor: 'var(--bg, #f4f6fc)',
+            color: 'var(--text, #000957)',
             fontSize: '0.95rem',
           }}
         />
@@ -261,9 +261,9 @@ const ContactForm = () => {
             marginTop: '1rem',
             padding: '0.85rem 1rem',
             borderRadius: '7px',
-            backgroundColor: 'var(--surface-alt, #e8ecf1)',
-            borderLeft: '4px solid #e0a538',
-            color: 'var(--text, #2b2f33)',
+            backgroundColor: 'var(--surface-alt, #e8eef9)',
+            borderLeft: '4px solid #344cb7',
+            color: 'var(--text, #000957)',
             fontWeight: 600,
           }}
         >
