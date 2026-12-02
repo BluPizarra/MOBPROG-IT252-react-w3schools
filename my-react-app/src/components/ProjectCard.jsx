@@ -10,16 +10,16 @@ const ProjectCard = ({
   onSelect,
 }) => {
   const cardStyle = {
-    border: '1px solid var(--border, #d9e2ef)',
+    border: '1px solid var(--border, #dce1e7)',
     borderTop: isCompleted
-      ? '4px solid var(--apc-blue-mid, #1b4375)'
-      : '4px solid var(--apc-gold, #d49a2a)',
-    borderRadius: '12px',
+      ? '4px solid #1d2b6f'
+      : '4px solid #e0a538',
+    borderRadius: '10px',
     padding: '1.35rem',
     backgroundColor: isCompleted
       ? 'var(--surface, #ffffff)'
-      : 'var(--apc-gold-tint, #fdf6e7)',
-    color: 'var(--text, #16243b)',
+      : 'var(--apc-gold-tint, #fdf7ea)',
+    color: 'var(--text, #2b2f33)',
     boxShadow: 'var(--shadow-sm)',
     display: 'flex',
     flexDirection: 'column',
@@ -30,13 +30,13 @@ const ProjectCard = ({
   const titleStyle = {
     margin: 0,
     fontSize: '1.14rem',
-    color: 'var(--apc-blue, #102a4c)',
+    color: 'var(--apc-blue, #1d2b6f)',
   };
 
   const courseStyle = {
     fontSize: '0.78rem',
     fontWeight: 700,
-    color: 'var(--text-muted, #526580)',
+    color: 'var(--text-muted, #5c636a)',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
   };
@@ -44,7 +44,7 @@ const ProjectCard = ({
   const summaryStyle = {
     margin: '0.45rem 0 0',
     fontSize: '0.92rem',
-    color: 'var(--text, #16243b)',
+    color: 'var(--text, #2b2f33)',
     lineHeight: 1.55,
   };
 
@@ -54,18 +54,18 @@ const ProjectCard = ({
     borderRadius: '999px',
     fontSize: '0.77rem',
     fontWeight: 600,
-    backgroundColor: 'var(--surface-alt, #edf2f8)',
-    color: 'var(--apc-blue, #102a4c)',
-    border: '1px solid var(--border, #d9e2ef)',
+    backgroundColor: 'var(--surface-alt, #e8ecf1)',
+    color: 'var(--text, #2b2f33)',
+    border: '1px solid var(--border, #dce1e7)',
   };
 
   const buttonStyle = {
     alignSelf: 'flex-start',
     padding: '0.52rem 1rem',
-    borderRadius: '8px',
-    border: '1px solid #1b4375',
-    backgroundColor: '#102a4c',
-    color: '#f2c977',
+    borderRadius: '7px',
+    border: '1px solid #363a3e',
+    backgroundColor: '#363a3e',
+    color: '#ecc067',
     fontWeight: 700,
     fontSize: '0.86rem',
     cursor: 'pointer',
@@ -81,8 +81,8 @@ const ProjectCard = ({
           borderRadius: '999px',
           fontSize: '0.76rem',
           fontWeight: 700,
-          backgroundColor: '#1b4375',
-          color: '#f5f7fb',
+          backgroundColor: '#1d2b6f',
+          color: '#ffffff',
         }}
       >
         Completed
@@ -97,8 +97,8 @@ const ProjectCard = ({
           borderRadius: '999px',
           fontSize: '0.76rem',
           fontWeight: 700,
-          backgroundColor: '#eab64d',
-          color: '#0b1e38',
+          backgroundColor: '#e0a538',
+          color: '#232629',
         }}
       >
         Active Lab

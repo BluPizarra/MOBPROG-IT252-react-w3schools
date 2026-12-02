@@ -7,10 +7,10 @@ const CustomInput = forwardRef((props, ref) => (
     style={{
       width: '100%',
       padding: '0.68rem 0.85rem',
-      borderRadius: '8px',
-      border: '1px solid var(--border, #d9e2ef)',
-      backgroundColor: 'var(--bg, #f5f7fb)',
-      color: 'var(--text, #16243b)',
+      borderRadius: '7px',
+      border: '1px solid var(--border, #dce1e7)',
+      backgroundColor: 'var(--bg, #f0f2f5)',
+      color: 'var(--text, #2b2f33)',
       fontSize: '0.95rem',
     }}
   />
@@ -47,10 +47,10 @@ const ContactForm = () => {
 
   const cardStyle = {
     backgroundColor: 'var(--surface, #ffffff)',
-    color: 'var(--text, #16243b)',
-    border: '1px solid var(--border, #d9e2ef)',
-    borderTop: '4px solid #d49a2a',
-    borderRadius: '12px',
+    color: 'var(--text, #2b2f33)',
+    border: '1px solid var(--border, #dce1e7)',
+    borderTop: '4px solid #e0a538',
+    borderRadius: '10px',
     padding: '1.75rem',
     maxWidth: '600px',
     margin: '1.25rem auto',
@@ -62,7 +62,7 @@ const ContactForm = () => {
     fontWeight: 600,
     fontSize: '0.9rem',
     marginBottom: '0.4rem',
-    color: 'var(--text, #16243b)',
+    color: 'var(--text, #2b2f33)',
   };
 
   const fieldGroupStyle = {
@@ -70,10 +70,10 @@ const ContactForm = () => {
   };
 
   const primaryButtonStyle = {
-    backgroundColor: '#102a4c',
-    color: '#f2c977',
-    border: '1px solid #1b4375',
-    borderRadius: '8px',
+    backgroundColor: '#1d2b6f',
+    color: '#ffffff',
+    border: '1px solid #152054',
+    borderRadius: '7px',
     padding: '0.65rem 1.25rem',
     fontWeight: 700,
     fontSize: '0.92rem',
@@ -81,10 +81,10 @@ const ContactForm = () => {
   };
 
   const secondaryButtonStyle = {
-    backgroundColor: '#eab64d',
-    color: '#0b1e38',
+    backgroundColor: '#e0a538',
+    color: '#232629',
     border: 'none',
-    borderRadius: '8px',
+    borderRadius: '7px',
     padding: '0.5rem 0.95rem',
     fontWeight: 700,
     fontSize: '0.85rem',
@@ -104,14 +104,14 @@ const ContactForm = () => {
         }}
       >
         <div>
-          <h3 style={{ margin: 0, color: 'var(--apc-blue, #102a4c)' }}>
+          <h3 style={{ margin: 0, color: 'var(--apc-blue, #1d2b6f)' }}>
             Connect with Me (Makati / Hybrid)
           </h3>
           <p
             style={{
               margin: '0.25rem 0 0',
               fontSize: '0.88rem',
-              color: 'var(--text-muted, #526580)',
+              color: 'var(--text-muted, #5c636a)',
             }}
           >
             Open to OJT, internships, and collaborative builds.
@@ -155,10 +155,10 @@ const ContactForm = () => {
           style={{
             width: '100%',
             padding: '0.65rem 0.85rem',
-            borderRadius: '8px',
-            border: '1px solid var(--border, #d9e2ef)',
-            backgroundColor: 'var(--bg, #f5f7fb)',
-            color: 'var(--text, #16243b)',
+            borderRadius: '7px',
+            border: '1px solid var(--border, #dce1e7)',
+            backgroundColor: 'var(--bg, #f0f2f5)',
+            color: 'var(--text, #2b2f33)',
             fontSize: '0.95rem',
           }}
         >
@@ -222,10 +222,10 @@ const ContactForm = () => {
           style={{
             width: '100%',
             padding: '0.68rem 0.85rem',
-            borderRadius: '8px',
-            border: '1px solid var(--border, #d9e2ef)',
-            backgroundColor: 'var(--bg, #f5f7fb)',
-            color: 'var(--text, #16243b)',
+            borderRadius: '7px',
+            border: '1px solid var(--border, #dce1e7)',
+            backgroundColor: 'var(--bg, #f0f2f5)',
+            color: 'var(--text, #2b2f33)',
             fontSize: '0.95rem',
           }}
         />
@@ -260,10 +260,10 @@ const ContactForm = () => {
           style={{
             marginTop: '1rem',
             padding: '0.85rem 1rem',
-            borderRadius: '8px',
-            backgroundColor: 'var(--surface-alt, #edf2f8)',
-            borderLeft: '4px solid #d49a2a',
-            color: 'var(--text, #16243b)',
+            borderRadius: '7px',
+            backgroundColor: 'var(--surface-alt, #e8ecf1)',
+            borderLeft: '4px solid #e0a538',
+            color: 'var(--text, #2b2f33)',
             fontWeight: 600,
           }}
         >
