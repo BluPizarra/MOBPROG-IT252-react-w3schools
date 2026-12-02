@@ -23,7 +23,7 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
   const backdropStyle = {
     position: 'fixed',
     inset: 0,
-    backgroundColor: 'rgba(3, 7, 36, 0.84)',
+    backgroundColor: 'rgba(0, 17, 46, 0.84)',
     backdropFilter: 'blur(4px)',
     display: 'flex',
     justifyContent: 'center',
@@ -33,31 +33,31 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
   };
 
   const dialogStyle = {
-    backgroundColor: 'var(--surface, #000957)',
-    color: 'var(--text, #dde5f7)',
+    backgroundColor: 'var(--surface, #001840)',
+    color: 'var(--text, #fffdf0)',
     width: '100%',
     maxWidth: '500px',
     borderRadius: '10px',
-    border: '1px solid var(--border, #1b2d80)',
+    border: '1px solid var(--border, #102a71)',
     boxShadow: '0 22px 50px rgba(0, 0, 0, 0.65)',
     overflow: 'hidden',
   };
 
   const headerStyle = {
-    backgroundColor: '#030724',
-    color: '#dde5f7',
+    backgroundColor: '#001840',
+    color: '#fffdf0',
     padding: '1rem 1.35rem',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: '1rem',
-    borderBottom: '2px solid #b58916',
+    borderBottom: '2px solid #f5c400',
   };
 
   const closeButtonStyle = {
-    backgroundColor: '#1b2f8a',
-    color: '#d4aa38',
-    border: '1px solid #577bc1',
+    backgroundColor: '#f5c400',
+    color: '#001840',
+    border: 'none',
     borderRadius: '6px',
     padding: '0.4rem 0.85rem',
     fontWeight: 700,
@@ -76,7 +76,7 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
     >
       <div style={dialogStyle} role="dialog" aria-modal="true">
         <div style={headerStyle}>
-          <h2 style={{ margin: 0, fontSize: '1.12rem', color: '#d4aa38' }}>
+          <h2 style={{ margin: 0, fontSize: '1.12rem', color: '#ffdc5f' }}>
             {resolvedTitle}
           </h2>
           <button type="button" style={closeButtonStyle} onClick={onClose}>
@@ -94,8 +94,8 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     borderRadius: '999px',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    backgroundColor: 'var(--surface-alt, #0b1866)',
-                    color: 'var(--text, #dde5f7)',
+                    backgroundColor: 'var(--surface-alt, #102a71)',
+                    color: 'var(--text, #fffdf0)',
                   }}
                 >
                   {project.course}
@@ -106,11 +106,9 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     borderRadius: '999px',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    backgroundColor: project.isCompleted ? '#1b2f8a' : '#030724',
-                    color: project.isCompleted ? '#dde5f7' : '#d4aa38',
-                    border: project.isCompleted
-                      ? '1px solid #577bc1'
-                      : '1px solid #b58916',
+                    backgroundColor: project.isCompleted ? '#102a71' : '#f5c400',
+                    color: project.isCompleted ? '#fffdf0' : '#001840',
+                    border: project.isCompleted ? '1px solid #ffdc5f' : 'none',
                   }}
                 >
                   {project.isCompleted ? 'Completed' : 'Active Lab'}
@@ -128,9 +126,9 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                       borderRadius: '999px',
                       fontSize: '0.78rem',
                       fontWeight: 600,
-                      backgroundColor: 'var(--surface-alt, #0b1866)',
-                      color: 'var(--text, #dde5f7)',
-                      border: '1px solid var(--border, #1b2d80)',
+                      backgroundColor: 'var(--surface-alt, #102a71)',
+                      color: 'var(--text, #fffdf0)',
+                      border: '1px solid var(--border, #102a71)',
                     }}
                   >
                     {tech}
@@ -152,9 +150,9 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     target="_blank"
                     rel="noreferrer"
                     style={{
-                      backgroundColor: '#1b2f8a',
-                      color: '#dde5f7',
-                      border: '1px solid #577bc1',
+                      backgroundColor: '#102a71',
+                      color: '#fffdf0',
+                      border: '1px solid #ffdc5f',
                       padding: '0.55rem 1rem',
                       borderRadius: '7px',
                       fontWeight: 700,
@@ -170,9 +168,8 @@ const Modal = ({ isOpen, onClose, project, projectTitle }) => {
                     target="_blank"
                     rel="noreferrer"
                     style={{
-                      backgroundColor: '#030724',
-                      color: '#d4aa38',
-                      border: '1px solid #b58916',
+                      backgroundColor: '#f5c400',
+                      color: '#001840',
                       padding: '0.55rem 1rem',
                       borderRadius: '7px',
                       fontWeight: 700,

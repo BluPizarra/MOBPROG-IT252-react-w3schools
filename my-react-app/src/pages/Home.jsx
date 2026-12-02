@@ -15,9 +15,9 @@ const Home = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       <section
         style={{
-          backgroundColor: 'var(--surface, #000957)',
-          border: '1px solid var(--border, #1b2d80)',
-          borderTop: '4px solid #b58916',
+          backgroundColor: 'var(--surface, #001840)',
+          border: '1px solid var(--border, #102a71)',
+          borderTop: '4px solid #f5c400',
           borderRadius: '10px',
           padding: '1.75rem',
           boxShadow: 'var(--shadow-sm)',
@@ -28,9 +28,9 @@ const Home = ({
             display: 'inline-block',
             padding: '0.25rem 0.75rem',
             borderRadius: '999px',
-            backgroundColor: '#030724',
-            color: '#d4aa38',
-            border: '1px solid #b58916',
+            backgroundColor: '#102a71',
+            color: '#ffdc5f',
+            border: '1px solid #f5c400',
             fontSize: '0.77rem',
             fontWeight: 700,
             letterSpacing: '0.04em',
@@ -45,7 +45,7 @@ const Home = ({
           style={{
             margin: '0 0 0.6rem',
             fontSize: '1.9rem',
-            color: 'var(--apc-blue, #7b9be0)',
+            color: 'var(--apc-heading, #ffdc5f)',
           }}
         >
           Bludylan Cyrus Pizarra
@@ -54,7 +54,7 @@ const Home = ({
         <p
           style={{
             margin: '0 0 1.25rem',
-            color: 'var(--text, #dde5f7)',
+            color: 'var(--text, #fffdf0)',
             maxWidth: '68ch',
           }}
         >
@@ -68,12 +68,12 @@ const Home = ({
           <Link
             to="/projects"
             style={{
-              backgroundColor: '#1b2f8a',
-              color: '#dde5f7',
+              backgroundColor: '#102a71',
+              color: '#fffdf0',
               padding: '0.6rem 1.15rem',
               borderRadius: '7px',
               fontWeight: 700,
-              border: '1px solid #577bc1',
+              border: '1px solid #ffdc5f',
             }}
           >
             Explore All Projects
@@ -81,12 +81,11 @@ const Home = ({
           <Link
             to="/contact"
             style={{
-              backgroundColor: '#030724',
-              color: '#d4aa38',
+              backgroundColor: '#f5c400',
+              color: '#001840',
               padding: '0.6rem 1.15rem',
               borderRadius: '7px',
               fontWeight: 700,
-              border: '1px solid #b58916',
             }}
           >
             Connect with Me
@@ -105,7 +104,7 @@ const Home = ({
             flexWrap: 'wrap',
           }}
         >
-          <h2 style={{ margin: 0, color: 'var(--apc-blue, #7b9be0)' }}>
+          <h2 style={{ margin: 0, color: 'var(--apc-heading, #ffdc5f)' }}>
             GitHub Projects
           </h2>
 
@@ -124,10 +123,10 @@ const Home = ({
                 padding: '0.45rem 0.9rem',
                 borderRadius: '7px',
                 border:
-                  filter === 'ALL' ? '1px solid #b58916' : '1px solid #344cb7',
+                  filter === 'ALL' ? '1px solid #f5c400' : '1px solid #102a71',
                 backgroundColor:
-                  filter === 'ALL' ? '#1b2f8a' : 'var(--surface, #000957)',
-                color: filter === 'ALL' ? '#d4aa38' : 'var(--text, #dde5f7)',
+                  filter === 'ALL' ? '#102a71' : 'var(--surface, #001840)',
+                color: filter === 'ALL' ? '#ffdc5f' : 'var(--text, #fffdf0)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -142,12 +141,12 @@ const Home = ({
                 borderRadius: '7px',
                 border:
                   filter === 'COMPLETED'
-                    ? '1px solid #b58916'
-                    : '1px solid #344cb7',
+                    ? '1px solid #f5c400'
+                    : '1px solid #102a71',
                 backgroundColor:
-                  filter === 'COMPLETED' ? '#1b2f8a' : 'var(--surface, #000957)',
+                  filter === 'COMPLETED' ? '#102a71' : 'var(--surface, #001840)',
                 color:
-                  filter === 'COMPLETED' ? '#d4aa38' : 'var(--text, #dde5f7)',
+                  filter === 'COMPLETED' ? '#ffdc5f' : 'var(--text, #fffdf0)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -157,7 +156,7 @@ const Home = ({
             {isPending && (
               <span
                 style={{
-                  color: 'var(--apc-gold-text, #d4aa38)',
+                  color: 'var(--apc-gold, #f5c400)',
                   fontWeight: 700,
                   fontSize: '0.9rem',
                 }}
