@@ -1,58 +1,73 @@
 const ProjectCard = ({
+  id,
   title,
   course,
+  summary,
   techStack = [],
   isCompleted,
+  repoUrl,
+  liveUrl,
   onSelect,
 }) => {
   const cardStyle = {
-    border: isCompleted ? '1px solid #cdd9ea' : '1px solid #f2a900',
-    borderTop: isCompleted ? '4px solid #003366' : '4px solid #f2a900',
-    borderRadius: '10px',
+    border: '1px solid var(--border, #d9e2ef)',
+    borderTop: isCompleted
+      ? '4px solid var(--apc-blue-mid, #1b4375)'
+      : '4px solid var(--apc-gold, #d49a2a)',
+    borderRadius: '12px',
     padding: '1.35rem',
-    backgroundColor: isCompleted ? 'var(--surface, #ffffff)' : '#fffaf0',
-    color: isCompleted ? 'var(--text, #142238)' : '#142238',
-    boxShadow: '0 6px 18px rgba(0, 34, 68, 0.08)',
+    backgroundColor: isCompleted
+      ? 'var(--surface, #ffffff)'
+      : 'var(--apc-gold-tint, #fdf6e7)',
+    color: 'var(--text, #16243b)',
+    boxShadow: 'var(--shadow-sm)',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    gap: '0.85rem',
+    gap: '0.9rem',
   };
 
   const titleStyle = {
     margin: 0,
-    fontSize: '1.15rem',
-    color: isCompleted ? 'var(--apc-blue, #003366)' : '#002244',
+    fontSize: '1.14rem',
+    color: 'var(--apc-blue, #102a4c)',
   };
 
   const courseStyle = {
-    fontSize: '0.82rem',
-    fontWeight: 600,
-    color: '#4b5d78',
+    fontSize: '0.78rem',
+    fontWeight: 700,
+    color: 'var(--text-muted, #526580)',
     textTransform: 'uppercase',
-    letterSpacing: '0.04em',
+    letterSpacing: '0.05em',
+  };
+
+  const summaryStyle = {
+    margin: '0.45rem 0 0',
+    fontSize: '0.92rem',
+    color: 'var(--text, #16243b)',
+    lineHeight: 1.55,
   };
 
   const techTagStyle = {
     display: 'inline-block',
-    padding: '0.22rem 0.6rem',
+    padding: '0.24rem 0.65rem',
     borderRadius: '999px',
-    fontSize: '0.78rem',
+    fontSize: '0.77rem',
     fontWeight: 600,
-    backgroundColor: '#eaf0f8',
-    color: '#003366',
-    border: '1px solid #cdd9ea',
+    backgroundColor: 'var(--surface-alt, #edf2f8)',
+    color: 'var(--apc-blue, #102a4c)',
+    border: '1px solid var(--border, #d9e2ef)',
   };
 
   const buttonStyle = {
     alignSelf: 'flex-start',
-    padding: '0.55rem 1rem',
-    borderRadius: '6px',
-    border: '1px solid #003366',
-    backgroundColor: '#003366',
-    color: '#f2a900',
+    padding: '0.52rem 1rem',
+    borderRadius: '8px',
+    border: '1px solid #1b4375',
+    backgroundColor: '#102a4c',
+    color: '#f2c977',
     fontWeight: 700,
-    fontSize: '0.88rem',
+    fontSize: '0.86rem',
     cursor: 'pointer',
   };
 
@@ -62,12 +77,12 @@ const ProjectCard = ({
       <span
         style={{
           display: 'inline-block',
-          padding: '0.25rem 0.65rem',
+          padding: '0.22rem 0.65rem',
           borderRadius: '999px',
-          fontSize: '0.78rem',
+          fontSize: '0.76rem',
           fontWeight: 700,
-          backgroundColor: '#003366',
-          color: '#ffffff',
+          backgroundColor: '#1b4375',
+          color: '#f5f7fb',
         }}
       >
         Completed
@@ -78,15 +93,15 @@ const ProjectCard = ({
       <span
         style={{
           display: 'inline-block',
-          padding: '0.25rem 0.65rem',
+          padding: '0.22rem 0.65rem',
           borderRadius: '999px',
-          fontSize: '0.78rem',
+          fontSize: '0.76rem',
           fontWeight: 700,
-          backgroundColor: '#f2a900',
-          color: '#002244',
+          backgroundColor: '#eab64d',
+          color: '#0b1e38',
         }}
       >
-        Ongoing APC Project
+        Active Lab
       </span>
     );
   }
@@ -100,7 +115,7 @@ const ProjectCard = ({
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: '0.5rem',
-            marginBottom: '0.6rem',
+            marginBottom: '0.55rem',
             flexWrap: 'wrap',
           }}
         >
@@ -109,6 +124,7 @@ const ProjectCard = ({
         </div>
 
         <h3 style={titleStyle}>{title}</h3>
+        {summary && <p style={summaryStyle}>{summary}</p>}
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -119,7 +135,22 @@ const ProjectCard = ({
         ))}
       </div>
 
-      <button type="button" style={buttonStyle} onClick={() => onSelect(title)}>
+      <button
+        type="button"
+        style={buttonStyle}
+        onClick={() =>
+          onSelect({
+            id,
+            title,
+            course,
+            summary,
+            techStack,
+            isCompleted,
+            repoUrl,
+            liveUrl,
+          })
+        }
+      >
         View Details
       </button>
     </article>

@@ -23,24 +23,38 @@ const Projects = ({
         }}
       >
         <div>
-          <h1 style={{ margin: 0, color: 'var(--apc-blue, #003366)' }}>
-            APC Project Showcase
+          <h1 style={{ margin: 0, color: 'var(--apc-blue, #102a4c)' }}>
+            GitHub Repository Showcase
           </h1>
-          <p style={{ margin: '0.25rem 0 0', color: 'var(--text-muted, #4b5d78)' }}>
-            Coursework and software builds from Asia Pacific College.
+          <p
+            style={{
+              margin: '0.25rem 0 0',
+              color: 'var(--text-muted, #526580)',
+            }}
+          >
+            Coursework, frontend systems, algorithms, CLI tools, and hardware
+            builds from @BluPizarra.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            flexWrap: 'wrap',
+          }}
+        >
           <button
             type="button"
             onClick={() => onFilterChange('ALL')}
             style={{
               padding: '0.45rem 0.9rem',
-              borderRadius: '6px',
-              border: '1px solid #003366',
-              backgroundColor: filter === 'ALL' ? '#003366' : 'transparent',
-              color: filter === 'ALL' ? '#f2a900' : 'var(--text, #142238)',
+              borderRadius: '7px',
+              border: '1px solid #1b4375',
+              backgroundColor:
+                filter === 'ALL' ? '#102a4c' : 'var(--surface, #ffffff)',
+              color: filter === 'ALL' ? '#f2c977' : 'var(--text, #16243b)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -52,10 +66,12 @@ const Projects = ({
             onClick={() => onFilterChange('COMPLETED')}
             style={{
               padding: '0.45rem 0.9rem',
-              borderRadius: '6px',
-              border: '1px solid #003366',
-              backgroundColor: filter === 'COMPLETED' ? '#003366' : 'transparent',
-              color: filter === 'COMPLETED' ? '#f2a900' : 'var(--text, #142238)',
+              borderRadius: '7px',
+              border: '1px solid #1b4375',
+              backgroundColor:
+                filter === 'COMPLETED' ? '#102a4c' : 'var(--surface, #ffffff)',
+              color:
+                filter === 'COMPLETED' ? '#f2c977' : 'var(--text, #16243b)',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -63,7 +79,13 @@ const Projects = ({
             Completed Only
           </button>
           {isPending && (
-            <span style={{ color: '#f2a900', fontWeight: 700, fontSize: '0.9rem' }}>
+            <span
+              style={{
+                color: 'var(--apc-gold, #d49a2a)',
+                fontWeight: 700,
+                fontSize: '0.9rem',
+              }}
+            >
               Filtering...
             </span>
           )}

@@ -16,21 +16,21 @@ const Home = ({
       <section
         style={{
           backgroundColor: 'var(--surface, #ffffff)',
-          border: '1px solid var(--border, #cdd9ea)',
-          borderLeft: '5px solid #003366',
+          border: '1px solid var(--border, #d9e2ef)',
+          borderLeft: '4px solid #1b4375',
           borderRadius: '12px',
           padding: '1.75rem',
-          boxShadow: '0 6px 18px rgba(0, 34, 68, 0.08)',
+          boxShadow: 'var(--shadow-sm)',
         }}
       >
         <span
           style={{
             display: 'inline-block',
-            padding: '0.25rem 0.7rem',
+            padding: '0.25rem 0.75rem',
             borderRadius: '999px',
-            backgroundColor: '#003366',
-            color: '#f2a900',
-            fontSize: '0.78rem',
+            backgroundColor: '#102a4c',
+            color: '#f2c977',
+            fontSize: '0.77rem',
             fontWeight: 700,
             letterSpacing: '0.04em',
             textTransform: 'uppercase',
@@ -40,23 +40,36 @@ const Home = ({
           Personal Profile &bull; @BluPizarra
         </span>
 
-        <h1 style={{ margin: '0 0 0.6rem', fontSize: '1.9rem', color: 'var(--apc-blue, #003366)' }}>
+        <h1
+          style={{
+            margin: '0 0 0.6rem',
+            fontSize: '1.9rem',
+            color: 'var(--apc-blue, #102a4c)',
+          }}
+        >
           Bludylan Cyrus Pizarra
         </h1>
 
-        <p style={{ margin: '0 0 1.25rem', color: 'var(--text, #142238)', maxWidth: '68ch' }}>
+        <p
+          style={{
+            margin: '0 0 1.25rem',
+            color: 'var(--text, #16243b)',
+            maxWidth: '68ch',
+          }}
+        >
           2nd Year BS Information Technology student at Asia Pacific College in
-          Magallanes, Makati City. Focused on React frontend architecture,
-          relational databases, UI/UX design, and practical systems development.
+          Magallanes, Makati City. Focused on frontend engineering, relational
+          databases, UI/UX design, algorithmic problem solving, and embedded
+          hardware architectures.
         </p>
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <Link
             to="/projects"
             style={{
-              backgroundColor: '#003366',
-              color: '#f2a900',
-              padding: '0.6rem 1.1rem',
+              backgroundColor: '#102a4c',
+              color: '#f2c977',
+              padding: '0.6rem 1.15rem',
               borderRadius: '8px',
               fontWeight: 700,
             }}
@@ -66,9 +79,9 @@ const Home = ({
           <Link
             to="/contact"
             style={{
-              backgroundColor: '#f2a900',
-              color: '#002244',
-              padding: '0.6rem 1.1rem',
+              backgroundColor: '#eab64d',
+              color: '#0b1e38',
+              padding: '0.6rem 1.15rem',
               borderRadius: '8px',
               fontWeight: 700,
             }}
@@ -89,35 +102,45 @@ const Home = ({
             flexWrap: 'wrap',
           }}
         >
-          <h2 style={{ margin: 0, color: 'var(--apc-blue, #003366)' }}>
-            Academic Projects
+          <h2 style={{ margin: 0, color: 'var(--apc-blue, #102a4c)' }}>
+            GitHub Projects
           </h2>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              flexWrap: 'wrap',
+            }}
+          >
             <button
               type="button"
               onClick={() => onFilterChange('ALL')}
               style={{
                 padding: '0.45rem 0.9rem',
-                borderRadius: '6px',
-                border: '1px solid #003366',
-                backgroundColor: filter === 'ALL' ? '#003366' : 'transparent',
-                color: filter === 'ALL' ? '#f2a900' : 'var(--text, #142238)',
+                borderRadius: '7px',
+                border: '1px solid #1b4375',
+                backgroundColor:
+                  filter === 'ALL' ? '#102a4c' : 'var(--surface, #ffffff)',
+                color: filter === 'ALL' ? '#f2c977' : 'var(--text, #16243b)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
             >
-              All Projects
+              All ({projects.length})
             </button>
             <button
               type="button"
               onClick={() => onFilterChange('COMPLETED')}
               style={{
                 padding: '0.45rem 0.9rem',
-                borderRadius: '6px',
-                border: '1px solid #003366',
-                backgroundColor: filter === 'COMPLETED' ? '#003366' : 'transparent',
-                color: filter === 'COMPLETED' ? '#f2a900' : 'var(--text, #142238)',
+                borderRadius: '7px',
+                border: '1px solid #1b4375',
+                backgroundColor:
+                  filter === 'COMPLETED' ? '#102a4c' : 'var(--surface, #ffffff)',
+                color:
+                  filter === 'COMPLETED' ? '#f2c977' : 'var(--text, #16243b)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -125,7 +148,13 @@ const Home = ({
               Completed Only
             </button>
             {isPending && (
-              <span style={{ color: '#f2a900', fontWeight: 700, fontSize: '0.9rem' }}>
+              <span
+                style={{
+                  color: 'var(--apc-gold, #d49a2a)',
+                  fontWeight: 700,
+                  fontSize: '0.9rem',
+                }}
+              >
                 Filtering...
               </span>
             )}

@@ -8,9 +8,9 @@ const CustomInput = forwardRef((props, ref) => (
       width: '100%',
       padding: '0.68rem 0.85rem',
       borderRadius: '8px',
-      border: '1px solid var(--border, #cdd9ea)',
-      backgroundColor: 'var(--bg, #f4f7fb)',
-      color: 'var(--text, #142238)',
+      border: '1px solid var(--border, #d9e2ef)',
+      backgroundColor: 'var(--bg, #f5f7fb)',
+      color: 'var(--text, #16243b)',
       fontSize: '0.95rem',
     }}
   />
@@ -47,14 +47,14 @@ const ContactForm = () => {
 
   const cardStyle = {
     backgroundColor: 'var(--surface, #ffffff)',
-    color: 'var(--text, #142238)',
-    border: '1px solid var(--border, #cdd9ea)',
-    borderTop: '4px solid #f2a900',
+    color: 'var(--text, #16243b)',
+    border: '1px solid var(--border, #d9e2ef)',
+    borderTop: '4px solid #d49a2a',
     borderRadius: '12px',
     padding: '1.75rem',
-    maxWidth: '580px',
-    margin: '1.5rem auto',
-    boxShadow: '0 8px 24px rgba(0, 34, 68, 0.1)',
+    maxWidth: '600px',
+    margin: '1.25rem auto',
+    boxShadow: 'var(--shadow-md)',
   };
 
   const labelStyle = {
@@ -62,7 +62,7 @@ const ContactForm = () => {
     fontWeight: 600,
     fontSize: '0.9rem',
     marginBottom: '0.4rem',
-    color: 'var(--text, #142238)',
+    color: 'var(--text, #16243b)',
   };
 
   const fieldGroupStyle = {
@@ -70,9 +70,9 @@ const ContactForm = () => {
   };
 
   const primaryButtonStyle = {
-    backgroundColor: '#003366',
-    color: '#f2a900',
-    border: '1px solid #002244',
+    backgroundColor: '#102a4c',
+    color: '#f2c977',
+    border: '1px solid #1b4375',
     borderRadius: '8px',
     padding: '0.65rem 1.25rem',
     fontWeight: 700,
@@ -81,8 +81,8 @@ const ContactForm = () => {
   };
 
   const secondaryButtonStyle = {
-    backgroundColor: '#f2a900',
-    color: '#002244',
+    backgroundColor: '#eab64d',
+    color: '#0b1e38',
     border: 'none',
     borderRadius: '8px',
     padding: '0.5rem 0.95rem',
@@ -104,10 +104,16 @@ const ContactForm = () => {
         }}
       >
         <div>
-          <h3 style={{ margin: 0, color: 'var(--apc-blue, #003366)' }}>
+          <h3 style={{ margin: 0, color: 'var(--apc-blue, #102a4c)' }}>
             Connect with Me (Makati / Hybrid)
           </h3>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.88rem', color: 'var(--text-muted, #4b5d78)' }}>
+          <p
+            style={{
+              margin: '0.25rem 0 0',
+              fontSize: '0.88rem',
+              color: 'var(--text-muted, #526580)',
+            }}
+          >
             Open to OJT, internships, and collaborative builds.
           </p>
         </div>
@@ -150,9 +156,9 @@ const ContactForm = () => {
             width: '100%',
             padding: '0.65rem 0.85rem',
             borderRadius: '8px',
-            border: '1px solid var(--border, #cdd9ea)',
-            backgroundColor: 'var(--bg, #f4f7fb)',
-            color: 'var(--text, #142238)',
+            border: '1px solid var(--border, #d9e2ef)',
+            backgroundColor: 'var(--bg, #f5f7fb)',
+            color: 'var(--text, #16243b)',
             fontSize: '0.95rem',
           }}
         >
@@ -165,7 +171,14 @@ const ContactForm = () => {
       <div style={fieldGroupStyle}>
         <span style={labelStyle}>Preferred Reply Channel</span>
         <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              cursor: 'pointer',
+            }}
+          >
             <input
               type="radio"
               name="contactMethod"
@@ -175,7 +188,14 @@ const ContactForm = () => {
             />
             Email
           </label>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              cursor: 'pointer',
+            }}
+          >
             <input
               type="radio"
               name="contactMethod"
@@ -203,16 +223,23 @@ const ContactForm = () => {
             width: '100%',
             padding: '0.68rem 0.85rem',
             borderRadius: '8px',
-            border: '1px solid var(--border, #cdd9ea)',
-            backgroundColor: 'var(--bg, #f4f7fb)',
-            color: 'var(--text, #142238)',
+            border: '1px solid var(--border, #d9e2ef)',
+            backgroundColor: 'var(--bg, #f5f7fb)',
+            color: 'var(--text, #16243b)',
             fontSize: '0.95rem',
           }}
         />
       </div>
 
       <div style={fieldGroupStyle}>
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+        <label
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            cursor: 'pointer',
+          }}
+        >
           <input
             type="checkbox"
             name="subscribe"
@@ -234,9 +261,9 @@ const ContactForm = () => {
             marginTop: '1rem',
             padding: '0.85rem 1rem',
             borderRadius: '8px',
-            backgroundColor: '#eaf0f8',
-            borderLeft: '4px solid #003366',
-            color: '#002244',
+            backgroundColor: 'var(--surface-alt, #edf2f8)',
+            borderLeft: '4px solid #d49a2a',
+            color: 'var(--text, #16243b)',
             fontWeight: 600,
           }}
         >

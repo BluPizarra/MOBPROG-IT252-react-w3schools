@@ -6,19 +6,15 @@
 }
 
 body {
-  background-color: var(--bg, #f4f7fb);
-  color: var(--text, #142238);
+  background-color: var(--bg, #f5f7fb);
+  color: var(--text, #16243b);
   line-height: 1.6;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
-  color: var(--apc-blue, #003366);
+  color: var(--apc-blue, #102a4c);
   text-decoration: none;
-}
-
-[data-theme='dark'] a {
-  color: var(--apc-gold, #f2a900);
 }
 
 a:hover {
@@ -26,24 +22,98 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--apc-gold, #f2a900);
+  outline: 2px solid var(--apc-gold, #d49a2a);
   outline-offset: 2px;
 }
 
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.app-main {
+  flex: 1;
+}
+
 .container {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1.25rem 1.25rem;
 }
 
 .project-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 @media (min-width: 768px) {
   .project-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  background: linear-gradient(180deg, #0e2340 0%, #09172b 100%);
+  color: #dbe6f5;
+  border-top: 3px solid #d49a2a;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #eab64d;
+}
+
+.footer-sub {
+  font-size: 0.86rem;
+  color: #b7c7de;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.footer-links a {
+  color: #eef3fa;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #eab64d;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.82rem;
+  color: #9cb0cc;
 }

@@ -2,60 +2,95 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background: linear-gradient(90deg, #002244 0%, #003366 65%, #0d4a8a 100%);
+  padding: 0.95rem 2rem;
+  background: linear-gradient(90deg, #0b1e38 0%, #102a4c 60%, #1b4375 100%);
   color: #ffffff;
-  border-bottom: 3px solid #f2a900;
-  box-shadow: 0 4px 14px rgba(0, 34, 68, 0.22);
+  border-bottom: 3px solid #d49a2a;
+  box-shadow: 0 4px 16px rgba(11, 30, 56, 0.18);
 }
 
 .brand {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: #f2a900;
+  color: #f2c977;
   letter-spacing: 0.02em;
 }
 
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .navLinks a {
-  color: #ffffff;
+  color: #eef3fa;
   font-weight: 600;
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
+  font-size: 0.94rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: 7px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .navLinks a:hover,
 .navLinks a[aria-current='page'] {
-  background-color: rgba(242, 169, 0, 0.16);
-  color: #f2a900;
+  background-color: rgba(234, 182, 77, 0.16);
+  color: #f2c977;
   text-decoration: none;
 }
 
-.themeButton {
-  background-color: #f2a900;
-  color: #002244;
-  border: none;
-  border-radius: 6px;
-  padding: 0.45rem 0.85rem;
-  font-weight: 700;
+.toggleWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  user-select: none;
 }
 
-.themeButton:hover {
-  background-color: #ffd15c;
+.toggleLabel {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #dbe6f5;
+  min-width: 2.3rem;
+}
+
+.slideToggle {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid #d49a2a;
+  background-color: #0b1e38;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.slideToggleChecked {
+  background-color: #eab64d;
+  border-color: #f2c977;
+}
+
+.slideThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #f2c977;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.slideToggleChecked .slideThumb {
+  transform: translateX(24px);
+  background-color: #0b1e38;
 }
 
 @media (max-width: 600px) {
   .navbar {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.65rem;
     padding: 0.85rem 1rem;
   }
 

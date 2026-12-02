@@ -16,13 +16,24 @@ const Header = () => {
         </NavLink>
         <NavLink to="/projects">Projects</NavLink>
         <NavLink to="/contact">Contact</NavLink>
-        <button
-          type="button"
-          className={headerStyles.themeButton}
-          onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-        >
-          {state.darkMode ? 'Light Mode' : 'Dark Mode'}
-        </button>
+
+        <div className={headerStyles.toggleWrapper}>
+          <span className={headerStyles.toggleLabel}>
+            {state.darkMode ? 'Dark' : 'Light'}
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={state.darkMode}
+            aria-label="Toggle dark mode"
+            className={`${headerStyles.slideToggle} ${
+              state.darkMode ? headerStyles.slideToggleChecked : ''
+            }`}
+            onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
+          >
+            <span className={headerStyles.slideThumb} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </nav>
   );

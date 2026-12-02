@@ -8,19 +8,11 @@ class LegacyBadge extends Component {
       institution: props.institution || 'Asia Pacific College',
       program: props.program || 'BS Information Technology',
       yearLevel: props.yearLevel || 'Sophomore',
-      showCredentialId: false,
     };
   }
 
-  toggleCredentialDetails = () => {
-    this.setState((prevState) => ({
-      showCredentialId: !prevState.showCredentialId,
-    }));
-  };
-
   render() {
-    const { campus, institution, program, yearLevel, showCredentialId } =
-      this.state;
+    const { campus, institution, program, yearLevel } = this.state;
 
     return (
       <section
@@ -28,24 +20,13 @@ class LegacyBadge extends Component {
         title="Official Student Status"
         aria-label="Academic Credential Banner"
       >
-        <div>
-          <p>
-            <strong>{program}</strong> &bull; {yearLevel} Standing
-          </p>
-          <p className="apc-badge-meta">
-            {institution} &mdash; {campus}
-            {showCredentialId ? ' • School of Computing & IT (SOCIT)' : ''}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="apc-badge-pill"
-          onClick={this.toggleCredentialDetails}
-          aria-expanded={showCredentialId}
-        >
-          {showCredentialId ? 'Verified • SOCIT APC' : 'Academic Standing'}
-        </button>
+        <p>
+          <strong>{program}</strong> &bull; {yearLevel} Standing
+        </p>
+        <p className="apc-badge-meta">
+          {institution} &mdash; {campus} &bull; School of Computing and
+          Information Technologies
+        </p>
       </section>
     );
   }
