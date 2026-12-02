@@ -1,183 +1,149 @@
 import { Link } from 'react-router-dom';
+import LegacyBadge from '../components/LegacyBadge';
 import ProjectCard from '../components/ProjectCard';
+import ProjectFilterBar from '../components/ProjectFilterBar';
+import Button from '../components/ui/Button';
+import { buttonVariants } from '../components/ui/buttonVariants';
 import withLogger from '../hoc/withLogger';
 
 const LoggedProjectCard = withLogger(ProjectCard, 'FeaturedProjectCard');
 
 const Home = ({
   projects,
+  totalCount,
+  completedCount,
   filter,
   isPending,
   onFilterChange,
   onSelectProject,
 }) => {
+  const featuredProject = projects.find((project) => !project.isCompleted) || null;
+  const gridProjects = featuredProject
+    ? projects.filter((project) => project.id !== featuredProject.id)
+    : projects;
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+    <div className="space-y-10">
       <section
-        style={{
-          backgroundColor: 'var(--surface, #001840)',
-          border: '1px solid var(--border, #102a71)',
-          borderTop: '4px solid #f5c400',
-          borderRadius: '10px',
-          padding: '1.75rem',
-          boxShadow: 'var(--shadow-sm)',
-        }}
+        aria-labelledby="home-hero-title"
+        className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch"
       >
-        <span
-          style={{
-            display: 'inline-block',
-            padding: '0.25rem 0.75rem',
-            borderRadius: '999px',
-            backgroundColor: '#102a71',
-            color: '#ffdc5f',
-            border: '1px solid #f5c400',
-            fontSize: '0.77rem',
-            fontWeight: 700,
-            letterSpacing: '0.04em',
-            textTransform: 'uppercase',
-            marginBottom: '0.75rem',
-          }}
-        >
-          Personal Profile &bull; @BluPizarra
-        </span>
-
-        <h1
-          style={{
-            margin: '0 0 0.6rem',
-            fontSize: '1.9rem',
-            color: 'var(--apc-heading, #ffdc5f)',
-          }}
-        >
-          Bludylan Cyrus Pizarra
-        </h1>
-
-        <p
-          style={{
-            margin: '0 0 1.25rem',
-            color: 'var(--text, #fffdf0)',
-            maxWidth: '68ch',
-          }}
-        >
-          2nd Year BS Information Technology student at Asia Pacific College in
-          Magallanes, Makati City. Focused on frontend engineering, relational
-          databases, UI/UX design, algorithmic problem solving, and embedded
-          hardware architectures.
-        </p>
-
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <Link
-            to="/projects"
-            style={{
-              backgroundColor: '#102a71',
-              color: '#fffdf0',
-              padding: '0.6rem 1.15rem',
-              borderRadius: '7px',
-              fontWeight: 700,
-              border: '1px solid #ffdc5f',
-            }}
-          >
-            Explore All Projects
-          </Link>
-          <Link
-            to="/contact"
-            style={{
-              backgroundColor: '#f5c400',
-              color: '#001840',
-              padding: '0.6rem 1.15rem',
-              borderRadius: '7px',
-              fontWeight: 700,
-            }}
-          >
-            Connect with Me
-          </Link>
-        </div>
-      </section>
-
-      <section>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '1rem',
-            marginBottom: '1rem',
-            flexWrap: 'wrap',
-          }}
-        >
-          <h2 style={{ margin: 0, color: 'var(--apc-heading, #ffdc5f)' }}>
-            GitHub Projects
-          </h2>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              flexWrap: 'wrap',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => onFilterChange('ALL')}
-              style={{
-                padding: '0.45rem 0.9rem',
-                borderRadius: '7px',
-                border:
-                  filter === 'ALL'
-                    ? '1px solid #f5c400'
-                    : '1px solid var(--border, #d5def0)',
-                backgroundColor:
-                  filter === 'ALL' ? '#102a71' : 'var(--surface, #ffffff)',
-                color: filter === 'ALL' ? '#ffdc5f' : 'var(--text, #001840)',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
+        <div className="flex flex-col justify-between gap-6 rounded-lg border border-[var(--border)] border-t-4 border-t-[#f5c400] bg-[var(--surface)] p-6 sm:p-8 lg:col-span-7">
+          <div className="space-y-4">
+            <h1
+              id="home-hero-title"
+              className="fluid-h1 font-bold text-[var(--heading)]"
             >
-              All ({projects.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => onFilterChange('COMPLETED')}
-              style={{
-                padding: '0.45rem 0.9rem',
-                borderRadius: '7px',
-                border:
-                  filter === 'COMPLETED'
-                    ? '1px solid #f5c400'
-                    : '1px solid var(--border, #d5def0)',
-                backgroundColor:
-                  filter === 'COMPLETED' ? '#102a71' : 'var(--surface, #ffffff)',
-                color:
-                  filter === 'COMPLETED' ? '#ffdc5f' : 'var(--text, #001840)',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
+              Bludylan Cyrus Pizarra
+            </h1>
+
+            <p className="max-w-[62ch] text-base leading-relaxed text-[var(--text)]">
+              2nd Year BS Information Technology student at Asia Pacific College in
+              Magallanes, Makati City. Focused on frontend engineering, relational
+              databases, UI/UX design, algorithmic problem solving, and embedded
+              hardware architectures.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to="/projects"
+              className={buttonVariants({ variant: 'secondary' })}
             >
-              Completed Only
-            </button>
-            {isPending && (
-              <span
-                style={{
-                  color: 'var(--apc-gold, #f5c400)',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                }}
-              >
-                Filtering...
-              </span>
-            )}
+              View All {totalCount} Projects
+            </Link>
+            <Link
+              to="/contact"
+              className={buttonVariants({ variant: 'primary' })}
+            >
+              Send an Inquiry
+            </Link>
+            <a
+              href="https://github.com/BluPizarra"
+              target="_blank"
+              rel="noreferrer"
+              className={buttonVariants({ variant: 'outline' })}
+            >
+              GitHub (@BluPizarra)
+            </a>
           </div>
         </div>
 
-        <div className="project-grid">
-          {projects.map((proj) => (
+        <div className="lg:col-span-5">
+          <LegacyBadge />
+        </div>
+      </section>
+
+      {featuredProject && (
+        <section aria-labelledby="featured-lab-heading" className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <h2
+              id="featured-lab-heading"
+              className="text-xl font-bold text-[var(--heading)]"
+            >
+              Active Coursework Lab
+            </h2>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Current Build
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <LoggedProjectCard
-              key={proj.id}
-              {...proj}
+              featured
+              {...featuredProject}
               onSelect={onSelectProject}
             />
-          ))}
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="projects-section-heading" className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div>
+            <h2
+              id="projects-section-heading"
+              className="text-xl font-bold text-[var(--heading)]"
+            >
+              GitHub Projects
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
+              {completedCount} completed builds and {totalCount - completedCount}{' '}
+              active lab across coursework and open-source tooling.
+            </p>
+          </div>
+
+          <ProjectFilterBar
+            filter={filter}
+            totalCount={totalCount}
+            completedCount={completedCount}
+            isPending={isPending}
+            onFilterChange={onFilterChange}
+          />
         </div>
+
+        {gridProjects.length > 0 ? (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {gridProjects.map((proj) => (
+              <LoggedProjectCard
+                key={proj.id}
+                {...proj}
+                onSelect={onSelectProject}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+            <p className="text-sm font-medium text-[var(--text)]">
+              No projects match the current filter.
+            </p>
+            <div className="mt-4">
+              <Button variant="outline" onClick={() => onFilterChange('ALL')}>
+                Show All Projects
+              </Button>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

@@ -1,112 +1,111 @@
+import { useMemo, useState } from 'react';
 import ProjectCard from '../components/ProjectCard';
+import ProjectFilterBar from '../components/ProjectFilterBar';
+import Button from '../components/ui/Button';
+import Input from '../components/ui/Input';
+import { Label } from '../components/ui/Label';
 import withLogger from '../hoc/withLogger';
 
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
 const Projects = ({
   projects,
+  totalCount,
+  completedCount,
   filter,
   isPending,
   onFilterChange,
   onSelectProject,
 }) => {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const visibleProjects = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+    if (!query) return projects;
+
+    return projects.filter((project) => {
+      const inTitle = project.title.toLowerCase().includes(query);
+      const inCourse = project.course.toLowerCase().includes(query);
+      const inSummary = project.summary.toLowerCase().includes(query);
+      const inStack = project.techStack.some((tech) =>
+        tech.toLowerCase().includes(query)
+      );
+      return inTitle || inCourse || inSummary || inStack;
+    });
+  }, [projects, searchTerm]);
+
+  const handleResetFilters = () => {
+    setSearchTerm('');
+    if (filter !== 'ALL') {
+      onFilterChange('ALL');
+    }
+  };
+
   return (
-    <section>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '1rem',
-          marginBottom: '1.25rem',
-          flexWrap: 'wrap',
-        }}
-      >
-        <div>
-          <h1 style={{ margin: 0, color: 'var(--apc-heading, #ffdc5f)' }}>
-            GitHub Repository Showcase
-          </h1>
-          <p
-            style={{
-              margin: '0.25rem 0 0',
-              color: 'var(--text-muted, #c8d2eb)',
-            }}
-          >
-            Coursework, frontend systems, algorithms, CLI tools, and hardware
-            builds from @BluPizarra.
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            flexWrap: 'wrap',
-          }}
+    <section aria-labelledby="projects-page-title" className="space-y-6">
+      <div className="space-y-2 border-b border-[var(--border)] pb-5">
+        <h1
+          id="projects-page-title"
+          className="fluid-h1 font-bold text-[var(--heading)]"
         >
-          <button
-            type="button"
-            onClick={() => onFilterChange('ALL')}
-            style={{
-              padding: '0.45rem 0.9rem',
-              borderRadius: '7px',
-              border:
-                filter === 'ALL'
-                  ? '1px solid #f5c400'
-                  : '1px solid var(--border, #d5def0)',
-              backgroundColor:
-                filter === 'ALL' ? '#102a71' : 'var(--surface, #ffffff)',
-              color: filter === 'ALL' ? '#ffdc5f' : 'var(--text, #001840)',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            All Projects
-          </button>
-          <button
-            type="button"
-            onClick={() => onFilterChange('COMPLETED')}
-            style={{
-              padding: '0.45rem 0.9rem',
-              borderRadius: '7px',
-              border:
-                filter === 'COMPLETED'
-                  ? '1px solid #f5c400'
-                  : '1px solid var(--border, #d5def0)',
-              backgroundColor:
-                filter === 'COMPLETED' ? '#102a71' : 'var(--surface, #ffffff)',
-              color:
-                filter === 'COMPLETED' ? '#ffdc5f' : 'var(--text, #001840)',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            Completed Only
-          </button>
-          {isPending && (
-            <span
-              style={{
-                color: 'var(--apc-gold, #f5c400)',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-              }}
-            >
-              Filtering...
-            </span>
-          )}
-        </div>
+          GitHub Repository Showcase
+        </h1>
+        <p className="max-w-[65ch] text-base text-[var(--text-muted)]">
+          Coursework, frontend systems, algorithms, CLI tools, and hardware builds
+          from @BluPizarra.
+        </p>
       </div>
 
-      <div className="project-grid">
-        {projects.map((proj) => (
-          <LoggedProjectCard
-            key={proj.id}
-            {...proj}
-            onSelect={onSelectProject}
+      <div className="flex flex-col gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="w-full sm:max-w-xs">
+          <Label htmlFor="project-search">Search repositories</Label>
+          <Input
+            id="project-search"
+            type="search"
+            placeholder="Title, course (WEBPROG), or stack..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
           />
-        ))}
+        </div>
+
+        <ProjectFilterBar
+          filter={filter}
+          totalCount={totalCount}
+          completedCount={completedCount}
+          isPending={isPending}
+          onFilterChange={onFilterChange}
+        />
       </div>
+
+      {visibleProjects.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {visibleProjects.map((proj) => (
+            <LoggedProjectCard
+              key={proj.id}
+              {...proj}
+              onSelect={onSelectProject}
+            />
+          ))}
+        </div>
+      ) : (
+        <div
+          role="status"
+          className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-center"
+        >
+          <h2 className="text-lg font-bold text-[var(--heading)]">
+            No matching repositories
+          </h2>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            No projects matched &ldquo;{searchTerm.trim()}&rdquo; under the current
+            status filter.
+          </p>
+          <div className="mt-4">
+            <Button variant="outline" onClick={handleResetFilters}>
+              Reset Search &amp; Filters
+            </Button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

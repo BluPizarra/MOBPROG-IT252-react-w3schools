@@ -1,23 +1,10 @@
-import { forwardRef, useRef, useState } from 'react';
-
-const CustomInput = forwardRef((props, ref) => (
-  <input
-    ref={ref}
-    {...props}
-    style={{
-      width: '100%',
-      padding: '0.72rem 0.9rem',
-      borderRadius: '8px',
-      border: '1px solid var(--border, #d5def0)',
-      backgroundColor: 'var(--bg, #f8faff)',
-      color: 'var(--text, #001840)',
-      fontSize: '0.94rem',
-      outline: 'none',
-    }}
-  />
-));
-
-CustomInput.displayName = 'CustomInput';
+import { useRef, useState } from 'react';
+import Button from './ui/Button';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/Card';
+import Input from './ui/Input';
+import { Label } from './ui/Label';
+import Select from './ui/Select';
+import Textarea from './ui/Textarea';
 
 const INITIAL_FORM_DATA = {
   name: '',
@@ -28,356 +15,389 @@ const INITIAL_FORM_DATA = {
   contactMethod: 'Email',
 };
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validateFields = (data) => {
+  const errors = {};
+  if (!data.name.trim()) {
+    errors.name = 'Enter your full name.';
+  }
+  if (!data.email.trim()) {
+    errors.email = 'Enter your email address.';
+  } else if (!EMAIL_PATTERN.test(data.email.trim())) {
+    errors.email = 'Enter a valid email address, such as name@example.com.';
+  }
+  if (!data.message.trim()) {
+    errors.message = 'Add a short message describing your inquiry.';
+  }
+  return errors;
+};
+
 const ContactForm = () => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
-  const [errorMsg, setErrorMsg] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [hasSubmittedError, setHasSubmittedError] = useState(false);
   const [submittedDetails, setSubmittedDetails] = useState(null);
 
   const nameInputRef = useRef(null);
   const emailInputRef = useRef(null);
+  const messageInputRef = useRef(null);
+  const errorSummaryRef = useRef(null);
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
+  const handleChange = (event) => {
+    const { name, value, type, checked } = event.target;
+    const nextValue = type === 'checkbox' ? checked : value;
+
+    setFormData((prev) => {
+      const updated = { ...prev, [name]: nextValue };
+      if (fieldErrors[name]) {
+        const nextErrors = validateFields(updated);
+        setFieldErrors((curr) => ({
+          ...curr,
+          [name]: nextErrors[name],
+        }));
+      }
+      return updated;
+    });
+  };
+
+  const handleBlur = (event) => {
+    const { name, value } = event.target;
+    if (!value.trim()) return;
+
+    const nextErrors = validateFields(formData);
+    setFieldErrors((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: nextErrors[name],
     }));
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM_DATA);
-    setErrorMsg('');
+    setFieldErrors({});
+    setHasSubmittedError(false);
     setSubmittedDetails(null);
     nameInputRef.current?.focus();
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const errors = validateFields(formData);
 
-    if (!formData.name.trim()) {
-      setErrorMsg('Please enter your name before sending.');
-      nameInputRef.current?.focus();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setHasSubmittedError(true);
+      setSubmittedDetails(null);
+      window.requestAnimationFrame(() => {
+        errorSummaryRef.current?.focus();
+      });
       return;
     }
 
-    if (!formData.email.trim() || !formData.email.includes('@')) {
-      setErrorMsg('Please provide a valid email address.');
-      emailInputRef.current?.focus();
-      return;
-    }
-
-    setErrorMsg('');
+    setFieldErrors({});
+    setHasSubmittedError(false);
     setSubmittedDetails({
       ...formData,
       submittedAt: new Date().toLocaleTimeString(),
     });
   };
 
-  const wrapperStyle = {
-    maxWidth: '720px',
-    margin: '1.25rem auto',
-    backgroundColor: 'var(--surface, #001840)',
-    color: 'var(--text, #fffdf0)',
-    border: '1px solid var(--border, #102a71)',
-    borderTop: '4px solid #f5c400',
-    borderRadius: '12px',
-    padding: '2rem',
-    boxShadow: 'var(--shadow-md)',
+  const focusFieldById = (id) => {
+    if (id === 'contact-name') nameInputRef.current?.focus();
+    if (id === 'contact-email') emailInputRef.current?.focus();
+    if (id === 'contact-message') messageInputRef.current?.focus();
   };
 
-  const labelStyle = {
-    display: 'block',
-    fontWeight: 600,
-    fontSize: '0.86rem',
-    marginBottom: '0.45rem',
-    color: 'var(--text, #fffdf0)',
-    letterSpacing: '0.01em',
-  };
-
-  const rowGridStyle = {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-    gap: '1rem',
-    marginBottom: '1.1rem',
-  };
-
-  const selectStyle = {
-    width: '100%',
-    padding: '0.72rem 0.9rem',
-    borderRadius: '8px',
-    border: '1px solid var(--border, #d5def0)',
-    backgroundColor: 'var(--bg, #f8faff)',
-    color: 'var(--text, #001840)',
-    fontSize: '0.94rem',
-  };
-
-  const primaryButtonStyle = {
-    backgroundColor: '#102a71',
-    color: '#ffdc5f',
-    border: '1px solid #f5c400',
-    borderRadius: '8px',
-    padding: '0.68rem 1.35rem',
-    fontWeight: 700,
-    fontSize: '0.92rem',
-    cursor: 'pointer',
-  };
-
-  const ghostButtonStyle = {
-    backgroundColor: 'transparent',
-    color: 'var(--text-muted, #c8d2eb)',
-    border: '1px solid var(--border, #102a71)',
-    borderRadius: '8px',
-    padding: '0.68rem 1.1rem',
-    fontWeight: 600,
-    fontSize: '0.9rem',
-    cursor: 'pointer',
-  };
-
-  const focusButtonStyle = {
-    backgroundColor: '#f5c400',
-    color: '#001840',
-    border: 'none',
-    borderRadius: '7px',
-    padding: '0.48rem 0.9rem',
-    fontWeight: 700,
-    fontSize: '0.82rem',
-    cursor: 'pointer',
-  };
+  const errorEntries = [
+    fieldErrors.name && {
+      id: 'contact-name',
+      label: fieldErrors.name,
+    },
+    fieldErrors.email && {
+      id: 'contact-email',
+      label: fieldErrors.email,
+    },
+    fieldErrors.message && {
+      id: 'contact-message',
+      label: fieldErrors.message,
+    },
+  ].filter(Boolean);
 
   return (
-    <section aria-label="Contact Form">
-      <form onSubmit={handleSubmit} style={wrapperStyle} noValidate>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            gap: '1rem',
-            paddingBottom: '1.25rem',
-            marginBottom: '1.35rem',
-            borderBottom: '1px solid var(--border, #102a71)',
-            flexWrap: 'wrap',
-          }}
+    <section aria-labelledby="contact-page-title" className="space-y-6">
+      <div className="space-y-2 border-b border-[var(--border)] pb-5">
+        <h1
+          id="contact-page-title"
+          className="fluid-h1 font-bold text-[var(--heading)]"
         >
-          <div>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: '1.45rem',
-                color: 'var(--apc-heading, #ffdc5f)',
-              }}
-            >
-              Get in Touch
-            </h2>
-            <p
-              style={{
-                margin: '0.3rem 0 0',
-                fontSize: '0.9rem',
-                color: 'var(--text-muted, #c8d2eb)',
-              }}
-            >
-              Inquiries for internships, software builds, and collaborations.
-            </p>
-          </div>
+          Contact &amp; Inquiries
+        </h1>
+        <p className="max-w-[62ch] text-base text-[var(--text-muted)]">
+          Send an inquiry for internships, software projects, or academic
+          collaborations.
+        </p>
+      </div>
 
-          <button
-            type="button"
-            style={focusButtonStyle}
-            onClick={() => nameInputRef.current?.focus()}
-          >
-            Focus Name
-          </button>
-        </div>
-
-        <div style={rowGridStyle}>
-          <div>
-            <label htmlFor="contact-name" style={labelStyle}>
-              Full Name
-            </label>
-            <CustomInput
-              ref={nameInputRef}
-              id="contact-name"
-              type="text"
-              name="name"
-              placeholder="Your full name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="contact-email" style={labelStyle}>
-              Email Address
-            </label>
-            <CustomInput
-              ref={emailInputRef}
-              id="contact-email"
-              type="email"
-              name="email"
-              placeholder="name@company.com"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-        </div>
-
-        <div style={rowGridStyle}>
-          <div>
-            <label htmlFor="inquiry-type" style={labelStyle}>
-              Inquiry Purpose
-            </label>
-            <select
-              id="inquiry-type"
-              name="inquiryType"
-              value={formData.inquiryType}
-              onChange={handleChange}
-              style={selectStyle}
-            >
-              <option value="Internship">Internship / OJT Opportunity</option>
-              <option value="Collaboration">Project Collaboration</option>
-              <option value="Freelance">Web / Software Development</option>
-              <option value="General">General Inquiry</option>
-            </select>
-          </div>
-
-          <div>
-            <span style={labelStyle}>Preferred Reply Channel</span>
-            <div
-              style={{
-                display: 'flex',
-                gap: '0.75rem',
-                flexWrap: 'wrap',
-                paddingTop: '0.45rem',
-              }}
-            >
-              {['Email', 'LinkedIn', 'GitHub'].map((channel) => (
-                <label
-                  key={channel}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    fontSize: '0.9rem',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="contactMethod"
-                    value={channel}
-                    checked={formData.contactMethod === channel}
-                    onChange={handleChange}
-                  />
-                  {channel}
-                </label>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div style={{ marginBottom: '1.1rem' }}>
-          <label htmlFor="contact-message" style={labelStyle}>
-            Message
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows="4"
-            placeholder="Share details regarding the role, project scope, or timeline..."
-            value={formData.message}
-            onChange={handleChange}
-            style={{
-              width: '100%',
-              padding: '0.75rem 0.9rem',
-              borderRadius: '8px',
-              border: '1px solid var(--border, #d5def0)',
-              backgroundColor: 'var(--bg, #f8faff)',
-              color: 'var(--text, #001840)',
-              fontSize: '0.94rem',
-              resize: 'vertical',
-            }}
-          />
-        </div>
-
-        <div style={{ marginBottom: '1.35rem' }}>
-          <label
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.55rem',
-              fontSize: '0.92rem',
-              cursor: 'pointer',
-            }}
-          >
-            <input
-              type="checkbox"
-              name="subscribe"
-              checked={formData.subscribe}
-              onChange={handleChange}
-            />
-            Send me a copy of your Resume (PDF)
-          </label>
-        </div>
-
-        {errorMsg && (
-          <div
-            role="alert"
-            style={{
-              marginBottom: '1rem',
-              padding: '0.75rem 1rem',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(245, 196, 0, 0.14)',
-              borderLeft: '4px solid #f5c400',
-              color: 'var(--text, #fffdf0)',
-              fontSize: '0.9rem',
-              fontWeight: 600,
-            }}
-          >
-            {errorMsg}
-          </div>
-        )}
-
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button type="submit" style={primaryButtonStyle}>
-            Send Inquiry
-          </button>
-          <button type="button" style={ghostButtonStyle} onClick={handleReset}>
-            Clear Form
-          </button>
-        </div>
-
-        {submittedDetails && (
-          <div
-            role="status"
-            style={{
-              marginTop: '1.35rem',
-              padding: '1rem 1.15rem',
-              borderRadius: '8px',
-              backgroundColor: 'var(--surface-alt, #102a71)',
-              borderLeft: '4px solid #f5c400',
-              color: 'var(--text, #fffdf0)',
-              fontSize: '0.92rem',
-            }}
-          >
-            <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>
-              Inquiry Recorded ({submittedDetails.submittedAt})
-            </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <Card className="border-t-4 border-t-[#102a71] dark:border-t-[#ffdc5f] lg:col-span-4">
+          <CardHeader>
+            <CardTitle>Direct Channels</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-sm">
             <div>
-              Thank you, <strong>{submittedDetails.name}</strong> (
-              {submittedDetails.email}). Purpose:{' '}
-              <strong>{submittedDetails.inquiryType}</strong> &bull; Preferred
-              reply: <strong>{submittedDetails.contactMethod}</strong> &bull;
-              Resume copy:{' '}
-              <strong>
-                {submittedDetails.subscribe ? 'Requested' : 'Not requested'}
-              </strong>
-              .
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                Location
+              </p>
+              <p className="mt-1 font-medium text-[var(--text)]">
+                Asia Pacific College, Magallanes, Makati City
+              </p>
             </div>
-          </div>
-        )}
-      </form>
+
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                GitHub
+              </p>
+              <a
+                href="https://github.com/BluPizarra"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 inline-flex min-h-11 items-center font-semibold text-[var(--heading)] underline underline-offset-4"
+              >
+                github.com/BluPizarra
+              </a>
+            </div>
+
+            <div className="border-t border-[var(--border)] pt-3">
+              <p className="text-[var(--text-muted)]">
+                This form validates fields locally in your browser and displays a
+                recorded inquiry summary for demonstration.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-t-4 border-t-[#f5c400] lg:col-span-8">
+          <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+            <div>
+              <CardTitle className="text-xl">Send a Message</CardTitle>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                Required fields are marked before submission.
+              </p>
+            </div>
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => nameInputRef.current?.focus()}
+            >
+              Focus Name
+            </Button>
+          </CardHeader>
+
+          <CardContent className="pt-5">
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              {hasSubmittedError && errorEntries.length > 0 && (
+                <div
+                  ref={errorSummaryRef}
+                  role="alert"
+                  tabIndex={-1}
+                  aria-labelledby="contact-error-summary-title"
+                  className="rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                >
+                  <h2 id="contact-error-summary-title" className="font-bold">
+                    Please fix the following before sending:
+                  </h2>
+                  <ul className="mt-2 list-disc space-y-1 pl-5">
+                    {errorEntries.map((err) => (
+                      <li key={err.id}>
+                        <a
+                          href={`#${err.id}`}
+                          className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            focusFieldById(err.id);
+                          }}
+                        >
+                          {err.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="contact-name">Full Name (required)</Label>
+                  <Input
+                    ref={nameInputRef}
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    placeholder="Your full name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    aria-describedby={
+                      fieldErrors.name ? 'contact-name-error' : undefined
+                    }
+                    required
+                  />
+                  {fieldErrors.name && (
+                    <p
+                      id="contact-name-error"
+                      className="mt-1.5 text-xs font-semibold text-[var(--danger-text)]"
+                    >
+                      {fieldErrors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <Label htmlFor="contact-email">Email Address (required)</Label>
+                  <Input
+                    ref={emailInputRef}
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    placeholder="email@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={
+                      fieldErrors.email ? 'contact-email-error' : undefined
+                    }
+                    required
+                  />
+                  {fieldErrors.email && (
+                    <p
+                      id="contact-email-error"
+                      className="mt-1.5 text-xs font-semibold text-[var(--danger-text)]"
+                    >
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="inquiry-type">Inquiry Purpose</Label>
+                  <Select
+                    id="inquiry-type"
+                    name="inquiryType"
+                    value={formData.inquiryType}
+                    onChange={handleChange}
+                  >
+                    <option value="Internship">Internship / OJT Opportunity</option>
+                    <option value="Collaboration">Project Collaboration</option>
+                    <option value="Freelance">Web / Software Development</option>
+                    <option value="General">General Inquiry</option>
+                  </Select>
+                </div>
+
+                <fieldset>
+                  <legend className="mb-1.5 block text-sm font-semibold text-[var(--text)]">
+                    Preferred Reply Channel
+                  </legend>
+                  <div className="flex flex-wrap gap-3">
+                    {['Email', 'LinkedIn', 'GitHub'].map((channel) => (
+                      <label
+                        key={channel}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm font-medium text-[var(--text)]"
+                      >
+                        <input
+                          type="radio"
+                          name="contactMethod"
+                          value={channel}
+                          checked={formData.contactMethod === channel}
+                          onChange={handleChange}
+                          className="h-4 w-4 accent-[#102a71] dark:accent-[#f5c400]"
+                        />
+                        {channel}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+
+              <div>
+                <Label htmlFor="contact-message">Message (required)</Label>
+                <Textarea
+                  ref={messageInputRef}
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  placeholder="Share details regarding the role, project scope, or timeline..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={
+                    fieldErrors.message ? 'contact-message-error' : undefined
+                  }
+                  required
+                />
+                {fieldErrors.message && (
+                  <p
+                    id="contact-message-error"
+                    className="mt-1.5 text-xs font-semibold text-[var(--danger-text)]"
+                  >
+                    {fieldErrors.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="inline-flex min-h-11 items-center gap-2.5 text-sm font-medium text-[var(--text)]">
+                  <input
+                    type="checkbox"
+                    name="subscribe"
+                    checked={formData.subscribe}
+                    onChange={handleChange}
+                    className="h-4 w-4 accent-[#102a71] dark:accent-[#f5c400]"
+                  />
+                  Send me a copy of your Resume (PDF)
+                </label>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Button type="submit" variant="primary">
+                  Send Inquiry
+                </Button>
+                <Button type="button" variant="outline" onClick={handleReset}>
+                  Clear Form
+                </Button>
+              </div>
+
+              {submittedDetails && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-md border border-[var(--success-border)] bg-[var(--success-bg)] p-4 text-sm text-[var(--success-text)]"
+                >
+                  <p className="font-bold">
+                    Inquiry Recorded ({submittedDetails.submittedAt})
+                  </p>
+                  <p className="mt-1">
+                    Thank you, <strong>{submittedDetails.name}</strong> (
+                    {submittedDetails.email}). Purpose:{' '}
+                    <strong>{submittedDetails.inquiryType}</strong>, preferred
+                    reply: <strong>{submittedDetails.contactMethod}</strong>,
+                    resume copy:{' '}
+                    <strong>
+                      {submittedDetails.subscribe ? 'Requested' : 'Not requested'}
+                    </strong>
+                    .
+                  </p>
+                </div>
+              )}
+            </form>
+          </CardContent>
+        </Card>
+      </div>
     </section>
   );
 };

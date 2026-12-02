@@ -1,6 +1,5 @@
-import { createContext, useEffect, useReducer } from 'react';
-
-export const ThemeContext = createContext();
+import { useEffect, useReducer } from 'react';
+import { ThemeContext } from './themeContextValue';
 
 const themeReducer = (state, action) => {
   switch (action.type) {

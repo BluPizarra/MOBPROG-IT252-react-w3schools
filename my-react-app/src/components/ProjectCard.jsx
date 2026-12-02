@@ -1,3 +1,8 @@
+import { Badge } from './ui/Badge';
+import Button from './ui/Button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './ui/Card';
+import { cn } from '../lib/utils';
+
 const ProjectCard = ({
   id,
   title,
@@ -8,151 +13,75 @@ const ProjectCard = ({
   repoUrl,
   liveUrl,
   onSelect,
+  featured = false,
 }) => {
-  const cardStyle = {
-    border: '1px solid var(--border, #102a71)',
-    borderTop: isCompleted ? '4px solid #102a71' : '4px solid #f5c400',
-    borderRadius: '10px',
-    padding: '1.35rem',
-    backgroundColor: isCompleted
-      ? 'var(--surface, #001840)'
-      : 'var(--apc-gold-tint, #092154)',
-    color: 'var(--text, #fffdf0)',
-    boxShadow: 'var(--shadow-sm)',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    gap: '0.9rem',
-  };
-
-  const titleStyle = {
-    margin: 0,
-    fontSize: '1.14rem',
-    color: 'var(--apc-heading, #ffdc5f)',
-  };
-
-  const courseStyle = {
-    fontSize: '0.78rem',
-    fontWeight: 700,
-    color: 'var(--text-muted, #c8d2eb)',
-    textTransform: 'uppercase',
-    letterSpacing: '0.05em',
-  };
-
-  const summaryStyle = {
-    margin: '0.45rem 0 0',
-    fontSize: '0.92rem',
-    color: 'var(--text, #fffdf0)',
-    lineHeight: 1.55,
-  };
-
-  const techTagStyle = {
-    display: 'inline-block',
-    padding: '0.24rem 0.65rem',
-    borderRadius: '999px',
-    fontSize: '0.77rem',
-    fontWeight: 600,
-    backgroundColor: 'var(--surface-alt, #102a71)',
-    color: 'var(--text, #fffdf0)',
-    border: '1px solid var(--border, #102a71)',
-  };
-
-  const buttonStyle = {
-    alignSelf: 'flex-start',
-    padding: '0.52rem 1rem',
-    borderRadius: '7px',
-    border: '1px solid #f5c400',
-    backgroundColor: '#102a71',
-    color: '#ffdc5f',
-    fontWeight: 700,
-    fontSize: '0.86rem',
-    cursor: 'pointer',
-  };
-
-  let statusBadge;
-  if (isCompleted) {
-    statusBadge = (
-      <span
-        style={{
-          display: 'inline-block',
-          padding: '0.22rem 0.65rem',
-          borderRadius: '999px',
-          fontSize: '0.76rem',
-          fontWeight: 700,
-          backgroundColor: '#102a71',
-          color: '#fffdf0',
-          border: '1px solid #ffdc5f',
-        }}
-      >
-        Completed
-      </span>
-    );
-  } else {
-    statusBadge = (
-      <span
-        style={{
-          display: 'inline-block',
-          padding: '0.22rem 0.65rem',
-          borderRadius: '999px',
-          fontSize: '0.76rem',
-          fontWeight: 700,
-          backgroundColor: '#f5c400',
-          color: '#001840',
-        }}
-      >
-        Active Lab
-      </span>
-    );
-  }
+  const handleOpen = () =>
+    onSelect({
+      id,
+      title,
+      course,
+      summary,
+      techStack,
+      isCompleted,
+      repoUrl,
+      liveUrl,
+    });
 
   return (
-    <article style={cardStyle}>
-      <div>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '0.5rem',
-            marginBottom: '0.55rem',
-            flexWrap: 'wrap',
-          }}
-        >
-          <span style={courseStyle}>{course}</span>
-          {statusBadge}
+    <Card
+      className={cn(
+        'flex flex-col justify-between transition-colors duration-150',
+        isCompleted
+          ? 'border-t-4 border-t-[#102a71] dark:border-t-[#ffdc5f]'
+          : 'border-t-4 border-t-[#f5c400] bg-[var(--surface)]',
+        featured && 'md:col-span-2 md:grid md:grid-cols-12 md:items-start md:gap-6 md:p-6'
+      )}
+    >
+      <div className={cn(featured ? 'md:col-span-8' : 'flex-1')}>
+        <CardHeader className={cn(featured && 'p-0')}>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <Badge variant="course">{course}</Badge>
+            <Badge variant={isCompleted ? 'statusDone' : 'statusActive'}>
+              {isCompleted ? 'Completed' : 'Active Lab'}
+            </Badge>
+          </div>
+          <CardTitle className={cn(featured ? 'text-xl md:text-2xl' : 'text-lg')}>
+            {title}
+          </CardTitle>
+        </CardHeader>
+
+        <CardContent className={cn('pt-2', featured && 'px-0 pb-0')}>
+          {summary && (
+            <p className="text-sm leading-relaxed text-[var(--text)]">{summary}</p>
+          )}
+        </CardContent>
+      </div>
+
+      <div
+        className={cn(
+          'flex flex-col justify-between gap-4',
+          featured
+            ? 'mt-4 border-t border-[var(--border)] pt-4 md:col-span-4 md:mt-0 md:border-t-0 md:border-l md:pl-6 md:pt-0'
+            : ''
+        )}
+      >
+        <div className={cn(featured ? '' : 'px-5')}>
+          <div className="flex flex-wrap gap-2">
+            {techStack.map((tech) => (
+              <Badge key={tech} variant="default" className="font-mono">
+                {tech}
+              </Badge>
+            ))}
+          </div>
         </div>
 
-        <h3 style={titleStyle}>{title}</h3>
-        {summary && <p style={summaryStyle}>{summary}</p>}
+        <CardFooter className={cn(featured && 'p-0')}>
+          <Button variant="secondary" onClick={handleOpen}>
+            View Details
+          </Button>
+        </CardFooter>
       </div>
-
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-        {techStack.map((tech) => (
-          <span key={tech} style={techTagStyle}>
-            {tech}
-          </span>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        style={buttonStyle}
-        onClick={() =>
-          onSelect({
-            id,
-            title,
-            course,
-            summary,
-            techStack,
-            isCompleted,
-            repoUrl,
-            liveUrl,
-          })
-        }
-      >
-        View Details
-      </button>
-    </article>
+    </Card>
   );
 };
 
