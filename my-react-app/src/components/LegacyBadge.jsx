@@ -7,12 +7,11 @@ class LegacyBadge extends Component {
       campus: props.campus || 'Magallanes, Makati City',
       institution: props.institution || 'Asia Pacific College',
       program: props.program || 'BS Information Technology',
-      yearLevel: props.yearLevel || 'Sophomore',
     };
   }
 
   render() {
-    const { campus, institution, program, yearLevel } = this.state;
+    const { campus, institution, program } = this.state;
 
     return (
       <section
@@ -21,7 +20,7 @@ class LegacyBadge extends Component {
         aria-label="Academic Credential Banner"
       >
         <p>
-          <strong>{program}</strong> &bull; {yearLevel} Standing
+          <strong>{program}</strong>
         </p>
         <p className="apc-badge-meta">
           {institution} &mdash; {campus} &bull; School of Computing and

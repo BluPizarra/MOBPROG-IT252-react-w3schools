@@ -26,7 +26,7 @@ const GITHUB_PROJECTS = [
   {
     id: 1,
     title: 'MOBPROG React W3Schools Lab',
-    course: 'MOBPROG-IT252',
+    course: 'MOBPROG',
     summary:
       'Interactive React.js laboratory and learning hub covering React Hooks, Router, Context, Portals, HOCs, and Sass.',
     techStack: ['React 19', 'Vite', 'React Router', 'Sass'],
@@ -48,7 +48,7 @@ const GITHUB_PROJECTS = [
   {
     id: 3,
     title: 'Shadecoded (Bootstrap Edition)',
-    course: 'WEBPROG-IT252',
+    course: 'WEBPROG',
     summary:
       'Cross-brand foundation shade intelligence web system rebuilt using Bootstrap 5.3 components and responsive grid layouts.',
     techStack: ['HTML5', 'Bootstrap 5.3', 'JavaScript'],
@@ -58,7 +58,7 @@ const GITHUB_PROJECTS = [
   {
     id: 4,
     title: 'Blu Travel & Nightlife Journal',
-    course: 'WEBPROG-IT252',
+    course: 'WEBPROG',
     summary:
       'Philippine Travel Escapes and Manila Nightlife responsive multi-section web journal.',
     techStack: ['HTML5', 'CSS3', 'Responsive Design'],
@@ -68,7 +68,7 @@ const GITHUB_PROJECTS = [
   {
     id: 5,
     title: 'Mini Expense Tracker',
-    course: 'WEBPROG-IT252',
+    course: 'WEBPROG',
     summary:
       'Vanilla JavaScript app demonstrating ES6 functions, destructuring, spread syntax, and array methods (.filter, .map, .reduce).',
     techStack: ['HTML5', 'CSS3', 'JavaScript ES6'],
@@ -79,7 +79,7 @@ const GITHUB_PROJECTS = [
   {
     id: 6,
     title: 'Profile Card Portfolio (Act 2)',
-    course: 'WEBPROG-IT252',
+    course: 'WEBPROG',
     summary:
       'Responsive 3-page personal portfolio website built with HTML5, CSS Box Model, Flexbox, and a custom slate-blue palette.',
     techStack: ['HTML5', 'CSS3', 'Flexbox'],
@@ -99,7 +99,7 @@ const GITHUB_PROJECTS = [
   {
     id: 8,
     title: 'WasteNotApp',
-    course: 'OOPROG',
+    course: 'INPROLA',
     summary:
       'Food inventory and expiry tracker application built in Java to help monitor perishable items and reduce waste.',
     techStack: ['Java', 'OOP', 'Inventory Management'],
@@ -238,8 +238,7 @@ const PortfolioContent = () => {
         </div>
 
         <div className="footer-bottom">
-          &copy; {CURRENT_YEAR} Bludylan Cyrus Pizarra &bull; Built
-          with React, Vite &amp; Sass
+          &copy; {CURRENT_YEAR} Bludylan Cyrus Pizarra
         </div>
       </footer>
 
