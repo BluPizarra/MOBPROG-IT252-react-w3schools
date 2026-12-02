@@ -36,16 +36,14 @@ a:hover {
   padding: 1rem;
 }
 
-/* Mobile-First Responsive Grid */
 .project-grid {
   display: grid;
-  grid-template-columns: 1fr; /* 1 column on mobile */
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-/* Tablet and Desktop view */
 @media (min-width: 768px) {
   .project-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns on larger screens */
+    grid-template-columns: repeat(2, 1fr);
   }
 }

@@ -1,8 +1,5 @@
 import { Component } from 'react';
 
-/**
- * ES6 Class Component displaying verified academic standing and campus metadata.
- */
 class LegacyBadge extends Component {
   constructor(props) {
     super(props);

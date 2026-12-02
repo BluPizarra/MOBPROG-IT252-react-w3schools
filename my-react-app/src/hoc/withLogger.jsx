@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Higher-Order Component that records section view duration and mount telemetry.
- */
 const withLogger = (WrappedComponent, sectionName) => {
   const resolvedName =
     sectionName ||
