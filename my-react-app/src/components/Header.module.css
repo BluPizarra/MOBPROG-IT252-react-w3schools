@@ -1,1 +1,66 @@
-/* CSS Modules */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #002244 0%, #003366 65%, #0d4a8a 100%);
+  color: #ffffff;
+  border-bottom: 3px solid #f2a900;
+  box-shadow: 0 4px 14px rgba(0, 34, 68, 0.22);
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f2a900;
+  letter-spacing: 0.02em;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navLinks a {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navLinks a:hover,
+.navLinks a[aria-current='page'] {
+  background-color: rgba(242, 169, 0, 0.16);
+  color: #f2a900;
+  text-decoration: none;
+}
+
+.themeButton {
+  background-color: #f2a900;
+  color: #002244;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.themeButton:hover {
+  background-color: #ffd15c;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .navLinks {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

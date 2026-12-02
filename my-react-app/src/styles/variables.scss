@@ -1,1 +1,53 @@
-// Sass Styling
+// APC Signature Blue & Gold Sass Tokens
+$apc-blue: #003366;
+$apc-blue-dark: #002244;
+$apc-blue-light: #0d4a8a;
+$apc-gold: #f2a900;
+$apc-gold-light: #ffd15c;
+$apc-gold-dark: #c98a00;
+$mobile-breakpoint: 768px;
+
+:root {
+  --apc-blue: #{$apc-blue};
+  --apc-blue-dark: #{$apc-blue-dark};
+  --apc-blue-light: #{$apc-blue-light};
+  --apc-gold: #{$apc-gold};
+  --apc-gold-light: #{$apc-gold-light};
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #eaf0f8;
+  --text: #142238;
+  --text-muted: #4b5d78;
+  --border: #cdd9ea;
+}
+
+[data-theme='dark'] {
+  --bg: #071324;
+  --surface: #0d1f3a;
+  --surface-alt: #132c52;
+  --text: #eef4fc;
+  --text-muted: #b6c6de;
+  --border: #203d68;
+}
+
+.apc-banner {
+  background: linear-gradient(135deg, $apc-blue 0%, $apc-blue-dark 100%);
+  color: $apc-gold;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  border-bottom: 3px solid $apc-gold;
+  border-radius: 10px;
+
+  h1,
+  h2 {
+    color: $apc-gold;
+  }
+
+  p {
+    color: #f4f7fb;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding: 1rem;
+  }
+}
