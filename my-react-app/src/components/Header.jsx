@@ -80,7 +80,7 @@ const Header = () => {
             <span className={headerStyles.brandDivider} aria-hidden="true">
               /
             </span>
-            <span className={headerStyles.brandUnit}>APC BS IT</span>
+            <span className={headerStyles.brandUnit}>APC</span>
           </Link>
 
           <div className={headerStyles.actions}>

@@ -51,8 +51,8 @@ const Projects = ({
           GitHub Repository Showcase
         </h1>
         <p className="max-w-[65ch] text-base text-[var(--text-muted)]">
-          Coursework, frontend systems, algorithms, CLI tools, and hardware builds
-          from @BluPizarra.
+          Coursework, frontend systems, algorithms, and hardware builds from
+          @BluPizarra.
         </p>
       </div>
 

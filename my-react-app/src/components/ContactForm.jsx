@@ -166,13 +166,6 @@ const ContactForm = () => {
                 github.com/BluPizarra
               </a>
             </div>
-
-            <div className="border-t border-[var(--border)] pt-3">
-              <p className="text-[var(--text-muted)]">
-                This form validates fields locally in your browser and displays a
-                recorded inquiry summary for demonstration.
-              </p>
-            </div>
           </CardContent>
         </Card>
 

@@ -8,7 +8,6 @@ export const GITHUB_PROJECTS = [
     techStack: ['React 19', 'Vite', 'React Router', 'Sass'],
     isCompleted: false,
     repoUrl: 'https://github.com/BluPizarra/MOBPROG-IT252-react-w3schools',
-    liveUrl: 'https://blupizarra.github.io/MOBPROG-IT252-react-w3schools/',
   },
   {
     id: 2,
@@ -40,6 +39,7 @@ export const GITHUB_PROJECTS = [
     techStack: ['HTML5', 'CSS3', 'Responsive Design'],
     isCompleted: true,
     repoUrl: 'https://github.com/BluPizarra/Blu-Travel-and-Nightlife-Journal',
+    liveUrl: 'https://blupizarra.github.io/Blu-Travel-and-Nightlife-Journal/',
   },
   {
     id: 5,
